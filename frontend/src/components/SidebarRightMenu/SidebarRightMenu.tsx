@@ -21,7 +21,7 @@ function SidebarRightMenu({
       >
         {archiveIcon}
         <p className="font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#0E121B]">
-          Archive Note
+          { archivedPage ? "Restore Note" : "Archive Note"}
         </p>
       </button>
       <button

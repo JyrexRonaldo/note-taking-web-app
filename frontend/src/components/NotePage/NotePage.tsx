@@ -158,7 +158,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: number | null }) {
             Save Note
           </button>
           <button
-            className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA] "
+            className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA]"
             type="button"
           >
             Cancel

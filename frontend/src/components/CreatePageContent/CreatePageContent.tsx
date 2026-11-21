@@ -48,8 +48,8 @@ function CreatePageContent() {
         <input
           type="text"
           name=""
-          className="w-full font-inter text-[20px]/[120%] font-bold tracking-[-0.3px] text-[#0E121B] outline-none dark:text-white"
-          defaultValue={"Enter a title..."}
+          className="w-full font-inter text-[20px]/[120%] font-bold tracking-[-0.3px] text-[#0E121B] outline-none placeholder:text-[#0E121B] dark:text-white dark:placeholder:text-white"
+          placeholder={"Enter a title..."}
           id=""
         />
       </div>
@@ -61,10 +61,14 @@ function CreatePageContent() {
               Tags
             </p>
           </div>
-          <div>
-            <p className="font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#99A0AE]">
-              Add tags separated by commas (e.g. Work, Planning)
-            </p>
+          <div className="w-full">
+            <input
+              type="text"
+              name=""
+              className="w-full font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#0E121B] outline-none placeholder:text-[#99A0AE] dark:text-white"
+              placeholder={"Add tags separated by commas (e.g. Work, Planning)"}
+              id=""
+            />
           </div>
         </div>
         <div className="flex items-center gap-[8px]">
@@ -85,19 +89,19 @@ function CreatePageContent() {
       <textarea
         name=""
         id=""
-        className="grow resize-none font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#2B303B] outline-none dark:text-[#F3F5F8]"
-        defaultValue={"Start typing your note here…"}
+        className="grow resize-none font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#2B303B] outline-none placeholder:text-[#2B303B] dark:text-[#F3F5F8] dark:placeholder:text-[#F3F5F8]"
+        placeholder={"Start typing your note here…"}
       ></textarea>
       <hr className="hidden text-[#E0E4EA] lg:block dark:text-[#232530]" />
       <div className="hidden gap-[16px] lg:flex">
         <button
-          className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-white"
+          className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-white hover:bg-[#2547D0]"
           type="button"
         >
           Save Note
         </button>
         <button
-          className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866]"
+          className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA]"
           type="button"
         >
           Cancel
