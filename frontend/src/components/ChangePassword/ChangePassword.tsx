@@ -74,7 +74,7 @@ function ChangePassword() {
           </div>
         </div>
         <div className="flex justify-end">
-          <button className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#FFFFFF] hover:bg-[#2547D0]">
+          <button className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#FFFFFF] hover:bg-[#2547D0] active:bg-[#335CFF]">
             Save Password
           </button>
         </div>
