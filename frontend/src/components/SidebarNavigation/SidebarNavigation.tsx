@@ -2,20 +2,22 @@ import TagItem from "../TagItem/TagItem";
 import Header from "../Header/Header";
 import { Fragment } from "react/jsx-runtime";
 import { Link } from "react-router";
-import data from "../../data";
+// import data from "../../data";
 import SvgIconHome from "../../icons/IconHome";
 import SvgIconArchive from "../../icons/IconArchive";
 import SvgIconChevronRight from "../../icons/IconChevronRight";
 import { useLocation } from "react-router";
 import clsx from "clsx";
+import { useAllNoteData } from "../../store";
 
 function Sidebar() {
+  const allNotesData = useAllNoteData()
   const location = useLocation();
   const allNotesSelected = location.pathname.includes("all-notes");
   const archivedNotesSelected = location.pathname.includes("archived-notes");
 
   let allTags: string[] = [];
-  data.notes.forEach((note) => allTags.push(...note.tags));
+  allNotesData.forEach((note) => allTags.push(...note.tags));
   //This is used to remove duplicates
   allTags = [...new Set(allTags)].sort();
 

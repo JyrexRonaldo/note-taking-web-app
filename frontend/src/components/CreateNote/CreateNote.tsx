@@ -1,23 +1,14 @@
-import data from "../../data";
 import { Fragment } from "react/jsx-runtime";
 import NoteTab from "../NoteTab/NoteTab";
 import CreatePageContent from "../CreatePageContent/CreatePageContent";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
-import type { SideBarNoteDataType } from "../../type";
+import {  useAllNoteData } from "../../store";
 
 function CreateNote() {
-  const allNotes: SideBarNoteDataType[] = [];
-  data.notes.forEach((note) => {
-    allNotes.push({
-      id: note.id,
-      title: note.title,
-      tags: note.tags,
-      lastEdited: note.lastEdited,
-    });
-  });
+  const allNotesData = useAllNoteData()
 
   const noteitemsArray: React.JSX.Element[] = [];
-  allNotes.forEach((note, index) => {
+  allNotesData.forEach((note, index) => {
     noteitemsArray.push(
       <Fragment key={index}>
         <NoteTab
@@ -26,7 +17,7 @@ function CreateNote() {
           tags={note.tags}
           lastEdited={note.lastEdited}
         />
-        {allNotes.length - 1 !== index ? (
+        {allNotesData.length - 1 !== index ? (
           <hr className="text-[#E0E4EA] dark:text-[#232530]" />
         ) : null}
       </Fragment>,

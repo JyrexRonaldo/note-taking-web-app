@@ -1,30 +1,19 @@
 import NoteTab from "../NoteTab/NoteTab";
-import data from "../../data";
 import NewNoteButton from "../NewNoteButton/NewNoteButton";
 import { Fragment } from "react/jsx-runtime";
 import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls } from "../../store";
-import type { SideBarNoteDataType } from "../../type";
+import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 
 function AllNotes() {
+  const allNotesData = useAllNoteData()
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
-  const allNotes: SideBarNoteDataType[] = [];
-  data.notes.forEach((note) => {
-    allNotes.push({
-      id: note.id,
-      title: note.title,
-      tags: note.tags,
-      lastEdited: note.lastEdited,
-    });
-  });
-
   const noteitemsArray: React.JSX.Element[] = [];
-  allNotes.forEach((note, index) => {
+  allNotesData.forEach((note, index) => {
     if (pathLength === 2 && index === 0) {
       setDefaultNoteId(note.id);
     }
@@ -36,7 +25,7 @@ function AllNotes() {
           tags={note.tags}
           lastEdited={note.lastEdited}
         />
-        {allNotes.length - 1 !== index ? (
+        {allNotesData.length - 1 !== index ? (
           <hr className="text-[#E0E4EA] dark:text-[#232530]" />
         ) : null}
       </Fragment>,
@@ -47,7 +36,7 @@ function AllNotes() {
     <>
       {location.pathname.includes("/all-notes/note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={allNotes[0].id} />
+          <NotePage defaultNoteId={allNotesData[0].id} />
         </div>
       )}
       {!location.pathname.includes("/all-notes/note-page") && (
@@ -65,7 +54,7 @@ function AllNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={allNotes[0].id} />
+            <NotePage defaultNoteId={allNotesData[0].id} />
           </div>
           <SidebarRightMenu />
         </div>

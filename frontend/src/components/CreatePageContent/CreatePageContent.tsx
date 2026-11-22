@@ -5,10 +5,11 @@ import SvgIconClock from "../../icons/IconClock";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { NewNoteInputType, NoteDataType } from "../../type";
 import { useAllNoteDataControls } from "../../store";
+import { faker } from "@faker-js/faker";
 
 function CreatePageContent({ isMobile }: { isMobile: boolean }) {
-  const {addNoteData} = useAllNoteDataControls()
-  const { register, handleSubmit } = useForm<NewNoteInputType>({
+  const { addNoteData } = useAllNoteDataControls();
+  const { register, handleSubmit, setValue } = useForm<NewNoteInputType>({
     defaultValues: { title: "" },
   });
   const navigate = useNavigate();
@@ -24,7 +25,6 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
     : "flex min-h-full flex-col gap-[12px] border-r border-r-[#E0E4EA] px-[16px] py-[20px] sm:gap-[16px] sm:px-[32px] lg:px-[24px] dark:border-r-[#232530] dark:py-[16px]";
 
   const onSubmit: SubmitHandler<NewNoteInputType> = async (data) => {
-    console.log(data);
     const newNoteData: NoteDataType = {
       ...data,
       tags: data.tags.split(",").map((tag) => tag.trim()),
@@ -32,8 +32,18 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
       lastEdited: new Date(),
       isArchived: false,
     };
-    addNoteData(newNoteData)
+    addNoteData(newNoteData);
     navigate("/all-notes");
+  };
+
+  const handleDevButton = () => {
+    const title = faker.internet.domainWord();
+    const content = faker.lorem.lines(3);
+    const tags = faker.word.words(4).split(" ").join(", ");
+
+    setValue("title", `${title}`);
+    setValue("content", `${content}`);
+    setValue("tags", tags);
   };
 
   return (
@@ -133,6 +143,13 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
             type="button"
           >
             Cancel
+          </button>
+          <button
+            className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA]"
+            type="button"
+            onClick={handleDevButton}
+          >
+            Sample Data
           </button>
         </div>
       </form>

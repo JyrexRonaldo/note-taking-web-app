@@ -1,25 +1,26 @@
 import { Link } from "react-router";
 import NoteTab from "../NoteTab/NoteTab";
-import data from "../../data";
+// import data from "../../data";
 import { Fragment } from "react/jsx-runtime";
 import SvgIconArrowLeft from "../../icons/IconArrowLeft";
 import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls } from "../../store";
+import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function TagNotes() {
+  const allNotesData = useAllNoteData()
   const location = useLocation();
   const selectedTag = location.pathname.split("/")[2];
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
 
-  const allNotes: SideBarNoteDataType[] = [];
-  data.notes.forEach((note) => {
+  const tagNotes: SideBarNoteDataType[] = [];
+  allNotesData.forEach((note) => {
     if (note.tags.includes(selectedTag)) {
-      allNotes.push({
+      tagNotes.push({
         id: note.id,
         title: note.title,
         tags: note.tags,
@@ -29,7 +30,7 @@ function TagNotes() {
   });
 
   const noteitemsArray: React.JSX.Element[] = [];
-  allNotes.forEach((note, index) => {
+  tagNotes.forEach((note, index) => {
     if (pathLength === 4 && index === 0) {
       setDefaultNoteId(note.id);
     }
@@ -41,7 +42,7 @@ function TagNotes() {
           tags={note.tags}
           lastEdited={note.lastEdited}
         />
-        {allNotes.length - 1 !== index ? (
+        {tagNotes.length - 1 !== index ? (
           <hr className="text-[#E0E4EA] dark:text-[#232530]" />
         ) : null}
       </Fragment>,
@@ -52,7 +53,7 @@ function TagNotes() {
     <>
       {location.pathname.includes("/note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={allNotes[0].id} />
+          <NotePage defaultNoteId={tagNotes[0].id} />
         </div>
       )}
       {!location.pathname.includes("/note-page") && (
@@ -84,7 +85,7 @@ function TagNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes page="tag" noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={allNotes[0].id} />
+            <NotePage defaultNoteId={tagNotes[0].id} />
           </div>
           <SidebarRightMenu />
         </div>

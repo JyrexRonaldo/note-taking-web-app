@@ -19,5 +19,5 @@ export type SideBarNoteDataType = {
   id: string;
   title: string;
   tags: string[];
-  lastEdited: string;
+  lastEdited: string | Date;
 };

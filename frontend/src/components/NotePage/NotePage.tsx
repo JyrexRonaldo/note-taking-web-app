@@ -3,7 +3,6 @@ import {
   useArchiveModalStatusControls,
 } from "../../store";
 import { Link, useParams, useLocation } from "react-router";
-import data from "../../data";
 import SvgIconArrowLeft from "../../icons/IconArrowLeft";
 import SvgIconDelete from "../../icons/IconDelete";
 import SvgIconArchive from "../../icons/IconArchive";
@@ -11,8 +10,10 @@ import SvgIconTag from "../../icons/IconTag";
 import SvgIconStatus from "../../icons/IconStatus";
 import SvgIconClock from "../../icons/IconClock";
 import { format } from "date-fns";
+import {  useAllNoteData } from "../../store";
 
 function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
+  const allNotesData = useAllNoteData()
   const params = useParams();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
@@ -20,11 +21,11 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
   const handleDelete = () => [setDeleteModalStatus(true)];
   const handleArchive = () => [setArchiveModalStatus(true)];
 
-  const selectedNoteData = data.notes.find(
+  const selectedNoteData = allNotesData.find(
     (note) => note.id === params.id,
   );
 
-  const defaultNoteData = data.notes.find(
+  const defaultNoteData = allNotesData.find(
     (note) => note.id === defaultNoteId,
   );
 

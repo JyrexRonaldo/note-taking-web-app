@@ -1,5 +1,5 @@
 import NoteTab from "../NoteTab/NoteTab";
-import data from "../../data";
+// import data from "../../data";
 import NewNoteButton from "../NewNoteButton/NewNoteButton";
 import { Fragment } from "react/jsx-runtime";
 import SearchBar from "../SearchBar/SearchBar";
@@ -8,16 +8,17 @@ import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useSearchTerm } from "../../store";
-import { useDefaultNoteIdControls } from "../../store";
+import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function Search() {
+  const allNotesData = useAllNoteData()
   const searchTerm = useSearchTerm();
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
   const foundNotes: SideBarNoteDataType[] = [];
-  data.notes
+  allNotesData
     .filter((note) => note.tags.includes(searchTerm ? searchTerm : "Dev"))
     .forEach((note) => {
       foundNotes.push({

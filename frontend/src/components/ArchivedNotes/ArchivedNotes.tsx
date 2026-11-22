@@ -1,22 +1,23 @@
 import NoteTab from "../NoteTab/NoteTab";
-import data from "../../data";
+// import data from "../../data";
 import NewNoteButton from "../NewNoteButton/NewNoteButton";
 import { Fragment } from "react/jsx-runtime";
 import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls } from "../../store";
+import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function ArchivedNotes() {
+  const allNotesData = useAllNoteData()
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
-  const allNotes: SideBarNoteDataType[] = [];
-  data.notes.forEach((note) => {
+  const archivedNotes: SideBarNoteDataType[] = [];
+  allNotesData.forEach((note) => {
     if (note.isArchived) {
-      allNotes.push({
+      archivedNotes.push({
         id: note.id,
         title: note.title,
         tags: note.tags,
@@ -26,7 +27,7 @@ function ArchivedNotes() {
   });
 
   const noteitemsArray: React.JSX.Element[] = [];
-  allNotes.forEach((note, index) => {
+  archivedNotes.forEach((note, index) => {
     if (pathLength === 2 && index === 0) {
       setDefaultNoteId(note.id);
     }
@@ -38,7 +39,7 @@ function ArchivedNotes() {
           tags={note.tags}
           lastEdited={note.lastEdited}
         />
-        {allNotes.length - 1 !== index ? (
+        {archivedNotes.length - 1 !== index ? (
           <hr className="text-[#E0E4EA] dark:text-[#232530]" />
         ) : null}
       </Fragment>,
@@ -49,7 +50,7 @@ function ArchivedNotes() {
     <>
       {location.pathname.includes("note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={allNotes[0].id} />
+          <NotePage defaultNoteId={archivedNotes[0].id} />
         </div>
       )}
       {!location.pathname.includes("note-page") && (
@@ -73,7 +74,7 @@ function ArchivedNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes page="archived" noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={allNotes[0].id} />
+            <NotePage defaultNoteId={archivedNotes[0].id} />
           </div>
           <SidebarRightMenu archivedPage={true} />
         </div>
