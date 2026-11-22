@@ -3,7 +3,7 @@ import SvgIconArrowLeft from "../../icons/IconArrowLeft";
 import SvgIconTag from "../../icons/IconTag";
 import SvgIconClock from "../../icons/IconClock";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { NewNoteInputType } from "../../type";
+import type { NewNoteInputType, NoteDataType } from "../../type";
 
 function CreatePageContent({ isMobile }: { isMobile: boolean }) {
   const { register, handleSubmit } = useForm<NewNoteInputType>({
@@ -23,7 +23,15 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
 
   const onSubmit: SubmitHandler<NewNoteInputType> = async (data) => {
     console.log(data);
-    navigate(-1);
+    const newNoteData: NoteDataType = {
+      ...data,
+      tags: data.tags.split(",").map((tag) => tag.trim()),
+      id: self.crypto.randomUUID(),
+      lastEdited: new Date(),
+      isArchived: false,
+    };
+    console.log({ newNoteData });
+    navigate("/all-notes");
   };
 
   return (
