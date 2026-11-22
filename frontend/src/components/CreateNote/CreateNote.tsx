@@ -39,16 +39,12 @@ function CreateNote() {
 
   return (
     <>
-      <div className="flex min-h-full flex-col gap-[12px] px-[16px] py-[20px] sm:gap-[16px] sm:px-[32px] lg:hidden dark:py-[16px]">
-        <CreatePageContent />
-      </div>
+      <CreatePageContent isMobile={true} />
       <div className="h-full max-lg:hidden">
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes page="new" noteitemsArray={noteitemsArray} />
           <div className="grow pr-[258px]">
-            <div className="flex min-h-full flex-col gap-[12px] border-r border-r-[#E0E4EA] px-[16px] py-[20px] sm:gap-[16px] sm:px-[32px] lg:px-[24px] dark:border-r-[#232530] dark:py-[16px]">
-              <CreatePageContent />
-            </div>
+            <CreatePageContent isMobile={false} />
           </div>
         </div>
       </div>
