@@ -3,13 +3,13 @@ import SvgIconArrowLeft from "../../icons/IconArrowLeft";
 import SvgIconTag from "../../icons/IconTag";
 import SvgIconClock from "../../icons/IconClock";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import type { NewNoteInputType } from "../../type";
 
 function CreatePageContent({ isMobile }: { isMobile: boolean }) {
-  const { register, handleSubmit } = useForm<{ title: string }>({
+  const { register, handleSubmit } = useForm<NewNoteInputType>({
     defaultValues: { title: "" },
   });
   const navigate = useNavigate();
-
   const backButtonHandler = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) => {
@@ -21,8 +21,9 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
     ? "flex min-h-full flex-col gap-[12px] px-[16px] py-[20px] sm:gap-[16px] sm:px-[32px] lg:hidden dark:py-[16px]"
     : "flex min-h-full flex-col gap-[12px] border-r border-r-[#E0E4EA] px-[16px] py-[20px] sm:gap-[16px] sm:px-[32px] lg:px-[24px] dark:border-r-[#232530] dark:py-[16px]";
 
-  const onSubmit : SubmitHandler<{ title: string }>= async (data ) => {
+  const onSubmit: SubmitHandler<NewNoteInputType> = async (data) => {
     console.log(data);
+    navigate(-1);
   };
 
   return (
@@ -50,7 +51,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
               Cancel
             </button>
             <button
-              type="button"
+              type="submit"
               className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#335CFF]"
             >
               Save Note
@@ -77,12 +78,13 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
             <div className="w-full">
               <input
                 type="text"
-                name=""
+                // name=""
                 className="w-full font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#0E121B] outline-none placeholder:text-[#99A0AE] dark:text-white"
                 placeholder={
                   "Add tags separated by commas (e.g. Work, Planning)"
                 }
                 id=""
+                {...register("tags")}
               />
             </div>
           </div>
@@ -102,10 +104,11 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
         </div>
         <hr className="text-[#E0E4EA] dark:text-[#232530]" />
         <textarea
-          name=""
+          // name=""
           id=""
           className="grow resize-none font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#2B303B] outline-none placeholder:text-[#2B303B] dark:text-[#F3F5F8] dark:placeholder:text-[#F3F5F8]"
           placeholder={"Start typing your note here…"}
+          {...register("content")}
         ></textarea>
         <hr className="hidden text-[#E0E4EA] lg:block dark:text-[#232530]" />
         <div className="hidden gap-[16px] lg:flex">

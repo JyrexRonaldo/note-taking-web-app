@@ -8,3 +8,9 @@ export type NoteDataType = {
   lastEdited: string;
   isArchived: boolean;
 };
+
+export type NewNoteInputType = {
+  title: string;
+  tags: string;
+  content: string;
+};
