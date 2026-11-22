@@ -4,8 +4,10 @@ import SvgIconTag from "../../icons/IconTag";
 import SvgIconClock from "../../icons/IconClock";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { NewNoteInputType, NoteDataType } from "../../type";
+import { useAllNoteDataControls } from "../../store";
 
 function CreatePageContent({ isMobile }: { isMobile: boolean }) {
+  const {addNoteData} = useAllNoteDataControls()
   const { register, handleSubmit } = useForm<NewNoteInputType>({
     defaultValues: { title: "" },
   });
@@ -30,7 +32,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
       lastEdited: new Date(),
       isArchived: false,
     };
-    console.log({ newNoteData });
+    addNoteData(newNoteData)
     navigate("/all-notes");
   };
 

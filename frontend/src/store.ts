@@ -136,6 +136,7 @@ interface AllNoteStoreType {
   allNotesData: NoteDataType[];
   actions: {
     setAllNoteData: (value: NoteDataType[]) => void;
+    addNoteData: (value: NoteDataType) => void;
   };
 }
 
@@ -144,8 +145,13 @@ const useAllNoteDataStore = create<AllNoteStoreType>()((set) => {
     allNotesData: [],
     actions: {
       setAllNoteData: (value) => {
+        return set(() => ({
+          allNotesData: value,
+        }));
+      },
+      addNoteData: (value) => {
         return set((state) => ({
-          allNotesData: [...state.allNotesData, ...value],
+          allNotesData: [...state.allNotesData, value],
         }));
       },
     },
