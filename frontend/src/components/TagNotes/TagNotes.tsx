@@ -8,6 +8,7 @@ import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useDefaultNoteIdControls } from "../../store";
+import type { SideBarNoteDataType } from "../../type";
 
 function TagNotes() {
   const location = useLocation();
@@ -15,12 +16,7 @@ function TagNotes() {
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
 
-  const allNotes: {
-    id: number;
-    title: string;
-    tags: string[];
-    lastEdited: string;
-  }[] = [];
+  const allNotes: SideBarNoteDataType[] = [];
   data.notes.forEach((note) => {
     if (note.tags.includes(selectedTag)) {
       allNotes.push({

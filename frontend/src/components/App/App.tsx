@@ -9,9 +9,12 @@ import { useEffect } from "react";
 import { useTheme } from "../../store";
 import { Outlet } from "react-router";
 // import DeleteModal from "../DeleteModal/DeleteModal";
+import data from "../../data";
+import { useAllNoteDataControls } from "../../store";
 
 function App() {
   const theme = useTheme();
+  const { setAllNoteData } = useAllNoteDataControls();
 
   useEffect(() => {
     if (theme === "dark") {
@@ -28,6 +31,8 @@ function App() {
           window.matchMedia("(prefers-color-scheme: dark)").matches),
     );
   }, [theme]);
+
+  setAllNoteData(data.notes)
 
   return (
     <>

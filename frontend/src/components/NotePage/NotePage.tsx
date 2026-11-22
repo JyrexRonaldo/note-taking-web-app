@@ -12,7 +12,7 @@ import SvgIconStatus from "../../icons/IconStatus";
 import SvgIconClock from "../../icons/IconClock";
 import { format } from "date-fns";
 
-function NotePage({ defaultNoteId = null }: { defaultNoteId?: number | null }) {
+function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
   const params = useParams();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
@@ -21,11 +21,11 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: number | null }) {
   const handleArchive = () => [setArchiveModalStatus(true)];
 
   const selectedNoteData = data.notes.find(
-    (note) => note.id === Number(params.id),
+    (note) => note.id === params.id,
   );
 
   const defaultNoteData = data.notes.find(
-    (note) => note.id === Number(defaultNoteId),
+    (note) => note.id === defaultNoteId,
   );
 
   const location = useLocation();

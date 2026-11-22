@@ -3,14 +3,10 @@ import { Fragment } from "react/jsx-runtime";
 import NoteTab from "../NoteTab/NoteTab";
 import CreatePageContent from "../CreatePageContent/CreatePageContent";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
+import type { SideBarNoteDataType } from "../../type";
 
 function CreateNote() {
-  const allNotes: {
-    id: number;
-    title: string;
-    tags: string[];
-    lastEdited: string;
-  }[] = [];
+  const allNotes: SideBarNoteDataType[] = [];
   data.notes.forEach((note) => {
     allNotes.push({
       id: note.id,

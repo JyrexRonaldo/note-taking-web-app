@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { ThemeVariableType } from "./type";
+import type { ThemeVariableType, NoteDataType } from "./type";
 
 interface ThemeStoreType {
   theme: ThemeVariableType;
@@ -84,12 +84,12 @@ const useArchiveModalStatusControls = () => {
   return useArchiveModalStore((state) => state.actions);
 };
 
-interface useSearchTermStoreType {
+interface SearchTermStoreType {
   searchTerm: string | null;
   actions: { setSearchTerm: (value: string) => void };
 }
 
-const useSearchTermStore = create<useSearchTermStoreType>()((set) => {
+const useSearchTermStore = create<SearchTermStoreType>()((set) => {
   return {
     searchTerm: null,
     actions: {
@@ -108,12 +108,12 @@ const useSearchTermControls = () => {
   return useSearchTermStore((state) => state.actions);
 };
 
-interface useDefaultNoteIdStoreType {
-  defaultNoteId: number | null;
-  actions: { setDefaultNoteId: (value: number) => void };
+interface DefaultNoteIdStoreType {
+  defaultNoteId: string | null;
+  actions: { setDefaultNoteId: (value: string) => void };
 }
 
-const useDefaultNoteIdStore = create<useDefaultNoteIdStoreType>()((set) => {
+const useDefaultNoteIdStore = create<DefaultNoteIdStoreType>()((set) => {
   return {
     defaultNoteId: null,
     actions: {
@@ -132,6 +132,34 @@ const useDefaultNoteIdControls = () => {
   return useDefaultNoteIdStore((state) => state.actions);
 };
 
+interface AllNoteStoreType {
+  allNotesData: NoteDataType[];
+  actions: {
+    setAllNoteData: (value: NoteDataType[]) => void;
+  };
+}
+
+const useAllNoteDataStore = create<AllNoteStoreType>()((set) => {
+  return {
+    allNotesData: [],
+    actions: {
+      setAllNoteData: (value) => {
+        return set((state) => ({
+          allNotesData: [...state.allNotesData, ...value],
+        }));
+      },
+    },
+  };
+});
+
+const useAllNoteData = () => {
+  return useAllNoteDataStore((state) => state.allNotesData);
+};
+
+const useAllNoteDataControls = () => {
+  return useAllNoteDataStore((state) => state.actions);
+};
+
 export {
   useTheme,
   useThemeControls,
@@ -143,4 +171,6 @@ export {
   useSearchTermControls,
   useDefaultNoteId,
   useDefaultNoteIdControls,
+  useAllNoteData,
+  useAllNoteDataControls,
 };

@@ -1,11 +1,11 @@
 export type ThemeVariableType = "light" | "dark" | "system";
 
 export type NoteDataType = {
-  id: number;
+  id: string;
   title: string;
   tags: string[];
   content: string;
-  lastEdited: string;
+  lastEdited: string | Date;
   isArchived: boolean;
 };
 
@@ -13,4 +13,11 @@ export type NewNoteInputType = {
   title: string;
   tags: string;
   content: string;
+};
+
+export type SideBarNoteDataType = {
+  id: string;
+  title: string;
+  tags: string[];
+  lastEdited: string;
 };

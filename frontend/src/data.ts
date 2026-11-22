@@ -1,7 +1,7 @@
 const data = {
   notes: [
     {
-      id: 0,
+      id: '0',
       title: "React Performance Optimization",
       tags: ["Dev", "React"],
       content:
@@ -10,7 +10,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 1,
+      id: '1',
       title: "Japan Travel Planning",
       tags: ["Travel", "Personal"],
       content:
@@ -19,7 +19,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 2,
+      id: '2',
       title: "Favorite Pasta Recipes",
       tags: ["Cooking", "Recipes"],
       content:
@@ -28,7 +28,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 3,
+      id: '3',
       title: "TypeScript Migration Guide",
       tags: ["Dev", "React", "TypeScript"],
       content:
@@ -37,7 +37,7 @@ const data = {
       isArchived: true,
     },
     {
-      id: 4,
+      id: '4',
       title: "Weekly Workout Plan",
       tags: ["Fitness", "Health"],
       content:
@@ -46,7 +46,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 5,
+      id: '5',
       title: "Gift Ideas",
       tags: ["Personal", "Shopping"],
       content:
@@ -55,7 +55,7 @@ const data = {
       isArchived: true,
     },
     {
-      id: 6,
+      id: '6',
       title: "React Component Library",
       tags: ["Dev", "React"],
       content:
@@ -64,7 +64,7 @@ const data = {
       isArchived: true,
     },
     {
-      id: 7,
+      id: '7',
       title: "Meal Prep Ideas",
       tags: ["Cooking", "Health", "Recipes"],
       content:
@@ -73,7 +73,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 8,
+      id: '8',
       title: "Reading List",
       tags: ["Personal", "Dev"],
       content:
@@ -82,7 +82,7 @@ const data = {
       isArchived: false,
     },
     {
-      id: 9,
+      id: '9',
       title: "Fitness Goals 2025",
       tags: ["Fitness", "Health", "Personal"],
       content:

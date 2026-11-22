@@ -9,18 +9,14 @@ import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useSearchTerm } from "../../store";
 import { useDefaultNoteIdControls } from "../../store";
+import type { SideBarNoteDataType } from "../../type";
 
 function Search() {
   const searchTerm = useSearchTerm();
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
-  const foundNotes: {
-    id: number;
-    title: string;
-    tags: string[];
-    lastEdited: string;
-  }[] = [];
+  const foundNotes: SideBarNoteDataType[] = [];
   data.notes
     .filter((note) => note.tags.includes(searchTerm ? searchTerm : "Dev"))
     .forEach((note) => {
