@@ -10,7 +10,7 @@ import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function ArchivedNotes() {
-  const allNotesData = useAllNoteData()
+  const allNotesData = useAllNoteData();
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;

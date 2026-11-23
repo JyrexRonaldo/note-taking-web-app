@@ -1,7 +1,8 @@
-import { 
-  // useTheme, 
-  useDeleteModalStatusControls } from "../../store";
-  import SvgIconDelete from "../../icons/IconDelete";
+import {
+  // useTheme,
+  useDeleteModalStatusControls,
+} from "../../store";
+import SvgIconDelete from "../../icons/IconDelete";
 
 function DeleteModal() {
   // const theme = useTheme();
@@ -35,11 +36,11 @@ function DeleteModal() {
       onClick={handleDelete}
       className="fixed z-2 flex h-screen w-full items-center justify-center bg-[#0E121B]/50 px-[16px]"
     >
-      <div className="rounded-[12px] border border-[#E0E4EA] bg-white max-w-[440px] dark:border-[#525866] dark:bg-[#2B303B]">
+      <div className="max-w-[440px] rounded-[12px] border border-[#E0E4EA] bg-white dark:border-[#525866] dark:bg-[#2B303B]">
         <div className="flex items-start gap-[16px] p-[20px]">
           <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[8px] bg-[#F3F5F8] dark:bg-[#525866]">
             {/* <img src={deleteIconUrl} alt="" className="w-[24px] w-[25px]" /> */}
-            <SvgIconDelete className="w-[24px] h-[25px] stroke-[#0E121B] dark:stroke-white" />
+            <SvgIconDelete className="h-[25px] w-[24px] stroke-[#0E121B] dark:stroke-white" />
           </div>
           <div className="flex flex-col gap-[6px]">
             <p className="font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-[#0E121B] dark:text-white">

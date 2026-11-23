@@ -34,7 +34,6 @@ function DesktopPageHeader() {
         <SearchBar placeholderText="Search by title, content, or tags..." />
         <Link to="/settings">
           <button type="button">
-            {/* <img className="size-[24px]" src={settingsIconUrl} alt="" /> */}
             <SvgIconSettings className="size-[24px] fill-[#525866] dark:fill-[#99A0AE]" />
           </button>
         </Link>

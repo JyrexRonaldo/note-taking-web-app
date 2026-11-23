@@ -3,19 +3,10 @@ import { useNavigate, useLocation } from "react-router";
 import { useDebouncedCallback } from "use-debounce";
 import { useSearchTermControls } from "../../store";
 
-function SearchBar({ placeholderText }: { placeholderText?: string }) {
+function SearchBar({ placeholderText, isMobileView = false }: { placeholderText?: string , isMobileView? : boolean}) {
   const navigate = useNavigate();
   const location = useLocation();
   const { setSearchTerm } = useSearchTermControls();
-
-  // function handleSeachBarinput(
-  //   e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
-  // ) {
-  //   if (!location.pathname.includes("search")) {
-  //     navigate("/search");
-  //   }
-  //   console.log(e.target.textContent);
-  // }
 
   const handleSeachBarinput = useDebouncedCallback(
     (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
@@ -23,6 +14,9 @@ function SearchBar({ placeholderText }: { placeholderText?: string }) {
         navigate("/search");
       }
       setSearchTerm(e.target.value.trim());
+      if (!e.target.value.trim() && !isMobileView) {
+        navigate(-1);
+      }
     },
     500,
   );

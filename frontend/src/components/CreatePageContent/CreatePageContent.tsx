@@ -67,6 +67,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
             <button
               type="button"
               className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]"
+              onClick={backButtonHandler}
             >
               Cancel
             </button>
@@ -141,6 +142,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
           <button
             className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA]"
             type="button"
+            onClick={backButtonHandler}
           >
             Cancel
           </button>

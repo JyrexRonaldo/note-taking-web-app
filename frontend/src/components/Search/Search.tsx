@@ -12,22 +12,24 @@ import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function Search() {
-  const allNotesData = useAllNoteData()
+  const allNotesData = useAllNoteData();
   const searchTerm = useSearchTerm();
   const location = useLocation();
   const { setDefaultNoteId } = useDefaultNoteIdControls();
   const pathLength = location.pathname.split("/").length;
   const foundNotes: SideBarNoteDataType[] = [];
-  allNotesData
-    .filter((note) => note.tags.includes(searchTerm ? searchTerm : "Dev"))
-    .forEach((note) => {
-      foundNotes.push({
-        id: note.id,
-        title: note.title,
-        tags: note.tags,
-        lastEdited: note.lastEdited,
+  if (searchTerm) {
+    allNotesData
+      .filter((note) => note.tags.includes(searchTerm))
+      .forEach((note) => {
+        foundNotes.push({
+          id: note.id,
+          title: note.title,
+          tags: note.tags,
+          lastEdited: note.lastEdited,
+        });
       });
-    });
+  }
 
   const noteitemsArray: React.JSX.Element[] = [];
   foundNotes.forEach((note, index) => {
@@ -64,7 +66,10 @@ function Search() {
             <p className="h-[29px] w-full font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] dark:text-white">
               Search
             </p>
-            <SearchBar />
+            <SearchBar
+              placeholderText="Search by title, content, or tags..."
+              isMobileView={true}
+            />
           </div>
           <div className="flex flex-col gap-[16px]">
             {searchTerm && (

@@ -30,7 +30,7 @@ function SidebarAllNotes({
           are shown here.
         </p>
       )}
-      {page === "search" && (
+      {page === "search" && searchTerm && (
         <p className="w-full font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#2B303B] dark:text-[#E0E4EA]">
           All notes with the{" "}
           <span className="text-[#0E121B] dark:text-[#FFFFFF]">{`"${searchTerm}"`}</span>{" "}
