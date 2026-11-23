@@ -10,6 +10,7 @@ import NotePage from "../NotePage/NotePage";
 import { useSearchTerm } from "../../store";
 import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
+import { useEffect } from "react";
 
 function Search() {
   const allNotesData = useAllNoteData();
@@ -31,11 +32,14 @@ function Search() {
       });
   }
 
+  useEffect(() => {
+    if (pathLength === 2) {
+      setCurrentNoteId(foundNotes[0].id);
+    }
+  }, []);
+
   const noteitemsArray: React.JSX.Element[] = [];
   foundNotes.forEach((note, index) => {
-    if (pathLength === 2 && index === 0) {
-      setCurrentNoteId(note.id);
-    }
     noteitemsArray.push(
       <Fragment key={index}>
         <NoteTab

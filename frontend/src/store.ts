@@ -137,6 +137,8 @@ interface AllNoteStoreType {
   actions: {
     setAllNoteData: (value: NoteDataType[]) => void;
     addNoteData: (value: NoteDataType) => void;
+    archiveNote: (noteId: string) => void;
+    unArchiveNote: (noteId: string) => void;
   };
 }
 
@@ -153,6 +155,36 @@ const useAllNoteDataStore = create<AllNoteStoreType>()((set) => {
         return set((state) => ({
           allNotesData: [...state.allNotesData, value],
         }));
+      },
+      archiveNote: (noteId) => {
+        return set((state) => {
+          let targetNote: NoteDataType | null = null;
+          let newNoteList = state.allNotesData.filter((note) => {
+            if (note.id === noteId) {
+              targetNote = { ...note, isArchived: true };
+            }
+            return note.id !== noteId;
+          });
+          if (targetNote) {
+            newNoteList = [...newNoteList, targetNote];
+          }
+          return { allNotesData: newNoteList };
+        });
+      },
+      unArchiveNote: (noteId) => {
+        return set((state) => {
+          let targetNote: NoteDataType | null = null;
+          let newNoteList = state.allNotesData.filter((note) => {
+            if (note.id === noteId) {
+              targetNote = { ...note, isArchived: false };
+            }
+            return note.id !== noteId;
+          });
+          if (targetNote) {
+            newNoteList = [...newNoteList, targetNote];
+          }
+          return { allNotesData: newNoteList };
+        });
       },
     },
   };
@@ -175,8 +207,6 @@ export {
   useArchiveModalStatusControls,
   useSearchTerm,
   useSearchTermControls,
-  // useDefaultNoteId,
-  // useDefaultNoteIdControls,
   useCurrentNoteId,
   useCurrentNoteIdControls,
   useAllNoteData,

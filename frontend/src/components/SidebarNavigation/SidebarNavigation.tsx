@@ -10,7 +10,7 @@ import { useLocation } from "react-router";
 import clsx from "clsx";
 import { useAllNoteData } from "../../store";
 
-function Sidebar() {
+function SidebarNavigation() {
   const allNotesData = useAllNoteData()
   const location = useLocation();
   const allNotesSelected = location.pathname.includes("all-notes");
@@ -116,4 +116,4 @@ function Sidebar() {
   );
 }
 
-export default Sidebar;
+export default SidebarNavigation;

@@ -8,6 +8,7 @@ import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
+import { useEffect } from "react";
 
 function ArchivedNotes() {
   const allNotesData = useAllNoteData();
@@ -26,11 +27,14 @@ function ArchivedNotes() {
     }
   });
 
+  useEffect(() => {
+      if (pathLength === 2) {
+        setCurrentNoteId(archivedNotes[0].id);
+      }
+    }, []);
+
   const noteitemsArray: React.JSX.Element[] = [];
   archivedNotes.forEach((note, index) => {
-    if (pathLength === 2 && index === 0) {
-      setCurrentNoteId(note.id);
-    }
     noteitemsArray.push(
       <Fragment key={index}>
         <NoteTab

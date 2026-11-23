@@ -2,8 +2,10 @@ import { format } from "date-fns";
 import { useLocation, useNavigate } from "react-router";
 import clsx from "clsx";
 import type { SideBarNoteDataType } from "../../type";
+import { useCurrentNoteIdControls } from "../../store";
 
 function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
+  const { setCurrentNoteId } = useCurrentNoteIdControls();
   const navigate = useNavigate();
   const tagElementsArray = tags.map((tag, index) => (
     <p
@@ -38,6 +40,7 @@ function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
 
   const noteTabButtonhandler = () => {
     navigate(`/${pageLink}/note-page/${id}`);
+    setCurrentNoteId(id)
   };
 
   const lastSegment = locationSegments[locationSegments.length - 1];

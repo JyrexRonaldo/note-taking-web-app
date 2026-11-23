@@ -9,9 +9,10 @@ import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
+import { useEffect } from "react";
 
 function TagNotes() {
-  const allNotesData = useAllNoteData()
+  const allNotesData = useAllNoteData();
   const location = useLocation();
   const selectedTag = location.pathname.split("/")[2];
   const { setCurrentNoteId } = useCurrentNoteIdControls();
@@ -29,11 +30,14 @@ function TagNotes() {
     }
   });
 
+  useEffect(() => {
+    if (pathLength === 4) {
+      setCurrentNoteId(tagNotes[0].id);
+    }
+  }, []);
+
   const noteitemsArray: React.JSX.Element[] = [];
   tagNotes.forEach((note, index) => {
-    if (pathLength === 4 && index === 0) {
-      setCurrentNoteId(note.id);
-    }
     noteitemsArray.push(
       <Fragment key={index}>
         <NoteTab
@@ -68,13 +72,16 @@ function TagNotes() {
           </div>
           <div>
             <p className="font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] text-[#0E121B] dark:text-[#99A0AE]">
-              Notes Tagged: <span className="dark:text-[#FFFFFF]">{selectedTag}</span>
+              Notes Tagged:{" "}
+              <span className="dark:text-[#FFFFFF]">{selectedTag}</span>
             </p>
           </div>
           <div className="flex flex-col gap-[16px]">
             <p className="text-#2B303B] font-inter text-[14px]/[130%] tracking-[-0.2px] dark:text-[#CACFD8]">
               All notes with the{" "}
-              <span className="text-[#0E121B] dark:text-[#FFFFFF]">”{selectedTag}”</span>{" "}
+              <span className="text-[#0E121B] dark:text-[#FFFFFF]">
+                ”{selectedTag}”
+              </span>{" "}
               tag are shown here.
             </p>
             <div className="flex flex-col gap-[4px]">{noteitemsArray}</div>

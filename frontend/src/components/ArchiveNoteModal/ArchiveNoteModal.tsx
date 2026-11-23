@@ -1,11 +1,15 @@
 import {
   useArchiveModalStatusControls,
+  useCurrentNoteId,
+  useAllNoteDataControls,
 } from "../../store";
 import SvgIconArchive from "../../icons/IconArchive";
 
 function ArchiveNoteModal() {
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
+  const { archiveNote } = useAllNoteDataControls();
 
+  const currentNoteId = useCurrentNoteId();
   const handleArchiveModalStatus = (
     e:
       | React.MouseEvent<HTMLDivElement, MouseEvent>
@@ -14,6 +18,16 @@ function ArchiveNoteModal() {
     if (e.target === e.currentTarget) {
       setArchiveModalStatus(false);
     }
+  };
+
+  const handleArchiveButton = () => {
+    if (currentNoteId) {
+      console.log("i am working");
+      archiveNote(currentNoteId);
+    } else {
+      console.log("Id not set");
+    }
+    setArchiveModalStatus(false);
   };
 
   return (
@@ -49,6 +63,7 @@ function ArchiveNoteModal() {
           <button
             className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] text-white"
             type="button"
+            onClick={handleArchiveButton}
           >
             Archive Note
           </button>
