@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import SvgIconArrowLeft from "../../icons/IconArrowLeft";
 import SvgIconTag from "../../icons/IconTag";
 import SvgIconClock from "../../icons/IconClock";
@@ -14,7 +14,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
   });
   const navigate = useNavigate();
   const backButtonHandler = (
-    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     e.preventDefault(); // Prevents navigating to '#'
     navigate(-1); // Goes back to the previous page
@@ -51,8 +51,8 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
       <form className={formStyle} onSubmit={handleSubmit(onSubmit)}>
         <div className="flex justify-between border-b border-[#E0E4EA] pb-[12px] lg:hidden dark:border-[#232530]">
           <div>
-            <Link
-              to="#"
+            <button
+              type="button"
               onClick={backButtonHandler}
               className="flex items-center gap-[4px]"
             >
@@ -61,7 +61,7 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
               <p className="items-center font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
                 Go Back
               </p>
-            </Link>
+            </button>
           </div>
           <div className="flex gap-[16px]">
             <button
