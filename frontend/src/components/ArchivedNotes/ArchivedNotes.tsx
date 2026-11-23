@@ -6,13 +6,13 @@ import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
+import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function ArchivedNotes() {
   const allNotesData = useAllNoteData();
   const location = useLocation();
-  const { setDefaultNoteId } = useDefaultNoteIdControls();
+  const { setCurrentNoteId } = useCurrentNoteIdControls();
   const pathLength = location.pathname.split("/").length;
   const archivedNotes: SideBarNoteDataType[] = [];
   allNotesData.forEach((note) => {
@@ -29,7 +29,7 @@ function ArchivedNotes() {
   const noteitemsArray: React.JSX.Element[] = [];
   archivedNotes.forEach((note, index) => {
     if (pathLength === 2 && index === 0) {
-      setDefaultNoteId(note.id);
+      setCurrentNoteId(note.id);
     }
     noteitemsArray.push(
       <Fragment key={index}>

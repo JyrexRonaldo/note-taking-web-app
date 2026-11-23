@@ -5,17 +5,17 @@ import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
+import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 
 function AllNotes() {
   const allNotesData = useAllNoteData()
   const location = useLocation();
-  const { setDefaultNoteId } = useDefaultNoteIdControls();
+  const { setCurrentNoteId } = useCurrentNoteIdControls();
   const pathLength = location.pathname.split("/").length;
   const noteitemsArray: React.JSX.Element[] = [];
   allNotesData.forEach((note, index) => {
     if (pathLength === 2 && index === 0) {
-      setDefaultNoteId(note.id);
+      setCurrentNoteId(note.id);
     }
     noteitemsArray.push(
       <Fragment key={index}>

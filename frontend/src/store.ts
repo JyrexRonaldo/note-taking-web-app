@@ -109,26 +109,26 @@ const useSearchTermControls = () => {
 };
 
 interface DefaultNoteIdStoreType {
-  defaultNoteId: string | null;
-  actions: { setDefaultNoteId: (value: string) => void };
+  currentNoteId: string | null;
+  actions: { setCurrentNoteId: (value: string) => void };
 }
 
 const useDefaultNoteIdStore = create<DefaultNoteIdStoreType>()((set) => {
   return {
-    defaultNoteId: null,
+    currentNoteId: null,
     actions: {
-      setDefaultNoteId: (value) => {
-        return set(() => ({ defaultNoteId: value }));
+      setCurrentNoteId: (value) => {
+        return set(() => ({ currentNoteId: value }));
       },
     },
   };
 });
 
-const useDefaultNoteId = () => {
-  return useDefaultNoteIdStore((state) => state.defaultNoteId);
+const useCurrentNoteId = () => {
+  return useDefaultNoteIdStore((state) => state.currentNoteId);
 };
 
-const useDefaultNoteIdControls = () => {
+const useCurrentNoteIdControls = () => {
   return useDefaultNoteIdStore((state) => state.actions);
 };
 
@@ -175,8 +175,10 @@ export {
   useArchiveModalStatusControls,
   useSearchTerm,
   useSearchTermControls,
-  useDefaultNoteId,
-  useDefaultNoteIdControls,
+  // useDefaultNoteId,
+  // useDefaultNoteIdControls,
+  useCurrentNoteId,
+  useCurrentNoteIdControls,
   useAllNoteData,
   useAllNoteDataControls,
 };

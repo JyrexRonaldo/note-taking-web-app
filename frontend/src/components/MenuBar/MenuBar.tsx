@@ -6,25 +6,15 @@ import SvgIconTag from "../../icons/IconTag";
 import SvgIconSettings from "../../icons/IconSettings";
 
 function MenuBar() {
-  const homeIcon = (
-    <SvgIconHome className="size-[24px] fill-[#525866] dark:fill-[#99A0AE]" />
-  );
+  const homeIcon = <SvgIconHome />;
 
-  const searchIcon = (
-    <SvgIconSearch className="size-[24px] fill-[#525866] dark:fill-[#99A0AE]" />
-  );
+  const searchIcon = <SvgIconSearch />;
 
-  const archiveIcon = (
-    <SvgIconArchive className="size-[24px] stroke-[#525866] dark:stroke-[#99A0AE]" />
-  );
+  const archiveIcon = <SvgIconArchive />;
 
-  const tagIcon = (
-    <SvgIconTag className="size-[24px] stroke-[#525866] dark:stroke-[#99A0AE]" />
-  );
+  const tagIcon = <SvgIconTag />;
 
-  const settingsIcon = (
-    <SvgIconSettings className="size-[24px] fill-[#525866] dark:fill-[#99A0AE]" />
-  );
+  const settingsIcon = <SvgIconSettings />;
 
   const buttonValues = [
     { address: "/all-notes", icon: homeIcon, text: "Home", isFill: true },

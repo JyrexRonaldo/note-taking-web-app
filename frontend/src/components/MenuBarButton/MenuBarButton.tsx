@@ -22,6 +22,7 @@ function MenuBarButton({
         "rounded-[4px]",
         selected && "max-sm:bg-[#EBF1FF]",
         "sm:max-lg:min-h-[50px]",
+        selected && "max-sm:dark:bg-[#2B303B]",
       )}
     >
       <button

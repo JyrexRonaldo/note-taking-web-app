@@ -16,7 +16,8 @@ function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
   lastEdited = format(new Date(lastEdited), "d LLL yyyy");
 
   const location = useLocation();
-  const selectedTag = location.pathname.split("/")[2];
+  const locationSegments = location.pathname.split("/");
+  const selectedTag = locationSegments[2];
   let pageLink = "";
   if (location.pathname.includes("all-notes")) {
     pageLink = "all-notes";
@@ -32,13 +33,13 @@ function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
     pageLink = "all-notes";
   }
 
-  const selected = location.pathname.split('/')[5] == `${id}`
+  const selected = locationSegments[locationSegments.length - 1] == `${id}` 
+
 
   const noteTabButtonhandler = () => {
     navigate(`/${pageLink}/note-page/${id}`);
   };
 
-  const locationSegments = location.pathname.split("/");
   const lastSegment = locationSegments[locationSegments.length - 1];
 
   const possibleLocations = [

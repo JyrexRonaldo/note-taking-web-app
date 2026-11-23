@@ -8,14 +8,14 @@ import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
 import { useSearchTerm } from "../../store";
-import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
+import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function Search() {
   const allNotesData = useAllNoteData();
   const searchTerm = useSearchTerm();
   const location = useLocation();
-  const { setDefaultNoteId } = useDefaultNoteIdControls();
+  const { setCurrentNoteId } = useCurrentNoteIdControls();
   const pathLength = location.pathname.split("/").length;
   const foundNotes: SideBarNoteDataType[] = [];
   if (searchTerm) {
@@ -34,7 +34,7 @@ function Search() {
   const noteitemsArray: React.JSX.Element[] = [];
   foundNotes.forEach((note, index) => {
     if (pathLength === 2 && index === 0) {
-      setDefaultNoteId(note.id);
+      setCurrentNoteId(note.id);
     }
     noteitemsArray.push(
       <Fragment key={index}>

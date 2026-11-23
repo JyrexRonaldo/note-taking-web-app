@@ -7,14 +7,14 @@ import SidebarRightMenu from "../SidebarRightMenu/SidebarRightMenu";
 import SidebarAllNotes from "../SidebarAllNotes/SidebarAllNotes";
 import { useLocation } from "react-router";
 import NotePage from "../NotePage/NotePage";
-import { useDefaultNoteIdControls, useAllNoteData } from "../../store";
+import { useCurrentNoteIdControls, useAllNoteData } from "../../store";
 import type { SideBarNoteDataType } from "../../type";
 
 function TagNotes() {
   const allNotesData = useAllNoteData()
   const location = useLocation();
   const selectedTag = location.pathname.split("/")[2];
-  const { setDefaultNoteId } = useDefaultNoteIdControls();
+  const { setCurrentNoteId } = useCurrentNoteIdControls();
   const pathLength = location.pathname.split("/").length;
 
   const tagNotes: SideBarNoteDataType[] = [];
@@ -32,7 +32,7 @@ function TagNotes() {
   const noteitemsArray: React.JSX.Element[] = [];
   tagNotes.forEach((note, index) => {
     if (pathLength === 4 && index === 0) {
-      setDefaultNoteId(note.id);
+      setCurrentNoteId(note.id);
     }
     noteitemsArray.push(
       <Fragment key={index}>
@@ -68,13 +68,13 @@ function TagNotes() {
           </div>
           <div>
             <p className="font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] text-[#0E121B] dark:text-[#99A0AE]">
-              Notes Tagged: <span className="dark:text-[#FFFFFF]">Dev</span>
+              Notes Tagged: <span className="dark:text-[#FFFFFF]">{selectedTag}</span>
             </p>
           </div>
           <div className="flex flex-col gap-[16px]">
             <p className="text-#2B303B] font-inter text-[14px]/[130%] tracking-[-0.2px] dark:text-[#CACFD8]">
               All notes with the{" "}
-              <span className="text-[#0E121B] dark:text-[#FFFFFF]">”Dev”</span>{" "}
+              <span className="text-[#0E121B] dark:text-[#FFFFFF]">”{selectedTag}”</span>{" "}
               tag are shown here.
             </p>
             <div className="flex flex-col gap-[4px]">{noteitemsArray}</div>

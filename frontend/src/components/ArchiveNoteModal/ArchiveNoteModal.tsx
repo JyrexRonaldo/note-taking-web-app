@@ -1,10 +1,12 @@
-import { useArchiveModalStatusControls } from "../../store";
+import {
+  useArchiveModalStatusControls,
+} from "../../store";
 import SvgIconArchive from "../../icons/IconArchive";
 
 function ArchiveNoteModal() {
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
 
-  const handleArchive = (
+  const handleArchiveModalStatus = (
     e:
       | React.MouseEvent<HTMLDivElement, MouseEvent>
       | React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -16,14 +18,14 @@ function ArchiveNoteModal() {
 
   return (
     <div
-      onClick={handleArchive}
+      onClick={handleArchiveModalStatus}
       className="fixed z-2 flex h-screen w-full items-center justify-center bg-[#0E121B]/50 px-[16px]"
     >
       <div className="max-w-[440px] rounded-[12px] border border-[#E0E4EA] bg-white dark:border-[#525866] dark:bg-[#2B303B]">
         <div className="flex items-start gap-[16px] p-[20px]">
           <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[8px] bg-[#F3F5F8] dark:bg-[#525866]">
             {/* <img src={archiveIconUrl} alt="" className="w-[24px] w-[25px]" /> */}
-            <SvgIconArchive className="size-[24px] fill-none stroke-[#0E121B] dark:stroke-white" />            
+            <SvgIconArchive className="size-[24px] fill-none stroke-[#0E121B] dark:stroke-white" />
           </div>
           <div className="flex flex-col gap-[6px]">
             <p className="font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-[#0E121B] dark:text-white">
@@ -40,7 +42,7 @@ function ArchiveNoteModal() {
           <button
             className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] text-[#525866] dark:bg-[#717784] dark:text-[#E0E4EA]"
             type="button"
-            onClick={handleArchive}
+            onClick={handleArchiveModalStatus}
           >
             Cancel
           </button>
