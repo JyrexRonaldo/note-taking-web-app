@@ -1,12 +1,18 @@
 import TagItem from "../TagItem/TagItem";
-import data from "../../data";
+// import data from "../../data";
 import NewNoteButton from "../NewNoteButton/NewNoteButton";
 import { Link } from "react-router";
 import { Fragment } from "react/jsx-runtime";
+import { useAllNoteData } from "../../store";
 
 function Tags() {
+  const allNotesData = useAllNoteData();
   let allTags: string[] = [];
-  data.notes.forEach((note) => allTags.push(...note.tags));
+  allNotesData.forEach((note) => {
+    if (!note.isArchived) {
+      allTags.push(...note.tags);
+    }
+  });
   allTags = [...new Set(allTags)].sort();
 
   const tagElementsArray: React.JSX.Element[] = [];
