@@ -21,7 +21,15 @@ function Search() {
   const foundNotes: SideBarNoteDataType[] = [];
   if (searchTerm) {
     allNotesData
-      .filter((note) => note.tags.includes(searchTerm))
+      .filter((note) => {
+        return (
+          note.tags
+            .map((tag) => tag.toLowerCase())
+            .includes(searchTerm.toLowerCase()) ||
+          note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          note.title.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+      })
       .forEach((note) => {
         foundNotes.push({
           id: note.id,
