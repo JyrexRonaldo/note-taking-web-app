@@ -8,7 +8,7 @@ function DeleteModal() {
   // const theme = useTheme();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
 
-  const handleDelete = (
+  const handleDeleteModalStatus = (
     e:
       | React.MouseEvent<HTMLDivElement, MouseEvent>
       | React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -18,22 +18,9 @@ function DeleteModal() {
     }
   };
 
-  // let isDark;
-  // if (theme === "light") {
-  //   isDark = false;
-  // } else if (theme === "dark") {
-  //   isDark = true;
-  // } else {
-  //   isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  // }
-
-  // const deleteIconUrl = isDark
-  //   ? "/images/icon-delete-modal-dark.svg"
-  //   : "/images/icon-delete-modal.svg";
-
   return (
     <div
-      onClick={handleDelete}
+      onClick={handleDeleteModalStatus}
       className="fixed z-2 flex h-screen w-full items-center justify-center bg-[#0E121B]/50 px-[16px]"
     >
       <div className="max-w-[440px] rounded-[12px] border border-[#E0E4EA] bg-white dark:border-[#525866] dark:bg-[#2B303B]">
@@ -57,7 +44,7 @@ function DeleteModal() {
           <button
             className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] text-[#525866] dark:bg-[#717784] dark:text-[#E0E4EA]"
             type="button"
-            onClick={handleDelete}
+            onClick={handleDeleteModalStatus}
           >
             Cancel
           </button>

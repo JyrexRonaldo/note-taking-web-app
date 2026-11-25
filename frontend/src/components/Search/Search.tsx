@@ -33,7 +33,7 @@ function Search() {
   }
 
   useEffect(() => {
-    if (pathLength === 2) {
+    if (pathLength === 2 && foundNotes.length !== 0) {
       setCurrentNoteId(foundNotes[0].id);
     }
   }, []);

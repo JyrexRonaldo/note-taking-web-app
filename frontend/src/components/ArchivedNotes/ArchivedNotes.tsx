@@ -28,10 +28,10 @@ function ArchivedNotes() {
   });
 
   useEffect(() => {
-      if (pathLength === 2) {
+      if (pathLength === 2 && archivedNotes.length !== 0) {
         setCurrentNoteId(archivedNotes[0].id);
       }
-    }, []);
+    }, [archivedNotes, setCurrentNoteId, pathLength]);
 
   const noteitemsArray: React.JSX.Element[] = [];
   archivedNotes.forEach((note, index) => {
@@ -54,7 +54,7 @@ function ArchivedNotes() {
     <>
       {location.pathname.includes("note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={archivedNotes[0].id} />
+          {archivedNotes.length !== 0 && <NotePage defaultNoteId={archivedNotes[0].id} />}
         </div>
       )}
       {!location.pathname.includes("note-page") && (
@@ -78,7 +78,7 @@ function ArchivedNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes page="archived" noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={archivedNotes[0].id} />
+            {archivedNotes.length !== 0 && <NotePage defaultNoteId={archivedNotes[0].id} />}
           </div>
           <SidebarRightMenu archivedPage={true} />
         </div>

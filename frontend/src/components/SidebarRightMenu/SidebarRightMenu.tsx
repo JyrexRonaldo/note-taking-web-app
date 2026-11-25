@@ -14,7 +14,7 @@ function SidebarRightMenu({
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
 
-  const handleDelete = () => [setDeleteModalStatus(true)];
+  const handleDeleteModalStatus = () => [setDeleteModalStatus(true)];
   const handleArchive = () => [setArchiveModalStatus(true)];
 
   const archiveIcon = archivedPage ? (
@@ -37,7 +37,7 @@ function SidebarRightMenu({
       </button>
       <button
         type="button"
-        onClick={handleDelete}
+        onClick={handleDeleteModalStatus}
         className="hover:bg-[#F5F7FA] active:bg-white dark:hover:bg-[#232530] dark:active:bg-[#0F121B]"
       >
         <SvgIconDelete className="size-[20px] fill-none stroke-[#525866] dark:stroke-white" />

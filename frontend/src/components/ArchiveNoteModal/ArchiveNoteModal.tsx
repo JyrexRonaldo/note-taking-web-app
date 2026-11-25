@@ -4,12 +4,14 @@ import {
   useAllNoteDataControls,
 } from "../../store";
 import SvgIconArchive from "../../icons/IconArchive";
+import { useLocation } from "react-router";
 
 function ArchiveNoteModal() {
+  const location = useLocation();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
-  const { archiveNote } = useAllNoteDataControls();
-
+  const { archiveNote, unArchiveNote } = useAllNoteDataControls();
   const currentNoteId = useCurrentNoteId();
+
   const handleArchiveModalStatus = (
     e:
       | React.MouseEvent<HTMLDivElement, MouseEvent>
@@ -22,13 +24,19 @@ function ArchiveNoteModal() {
 
   const handleArchiveButton = () => {
     if (currentNoteId) {
-      console.log("i am working");
       archiveNote(currentNoteId);
-    } else {
-      console.log("Id not set");
     }
     setArchiveModalStatus(false);
   };
+
+  const handleUnarchiveButton = () => {
+    if (currentNoteId) {
+      unArchiveNote(currentNoteId);
+    }
+    setArchiveModalStatus(false);
+  };
+
+  const isArchiveNotePage = location.pathname.includes("archived-notes");
 
   return (
     <div
@@ -60,13 +68,23 @@ function ArchiveNoteModal() {
           >
             Cancel
           </button>
-          <button
-            className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] text-white"
-            type="button"
-            onClick={handleArchiveButton}
-          >
-            Archive Note
-          </button>
+          {isArchiveNotePage ? (
+            <button
+              className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] text-white"
+              type="button"
+              onClick={handleUnarchiveButton}
+            >
+              Restore Note
+            </button>
+          ) : (
+            <button
+              className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] text-white"
+              type="button"
+              onClick={handleArchiveButton}
+            >
+              Archive Note
+            </button>
+          )}
         </div>
       </div>
     </div>

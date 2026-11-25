@@ -20,7 +20,7 @@ function TagNotes() {
 
   const tagNotes: SideBarNoteDataType[] = [];
   allNotesData.forEach((note) => {
-    if (note.tags.includes(selectedTag)) {
+    if (note.tags.includes(selectedTag) && !note.isArchived) {
       tagNotes.push({
         id: note.id,
         title: note.title,
@@ -31,10 +31,10 @@ function TagNotes() {
   });
 
   useEffect(() => {
-    if (pathLength === 4) {
+    if (pathLength === 4 && tagNotes.length !== 0) {
       setCurrentNoteId(tagNotes[0].id);
     }
-  }, []);
+  }, [setCurrentNoteId, tagNotes, pathLength]);
 
   const noteitemsArray: React.JSX.Element[] = [];
   tagNotes.forEach((note, index) => {
@@ -57,7 +57,7 @@ function TagNotes() {
     <>
       {location.pathname.includes("/note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={tagNotes[0].id} />
+          {tagNotes.length !== 0 && <NotePage defaultNoteId={tagNotes[0].id} />}
         </div>
       )}
       {!location.pathname.includes("/note-page") && (
@@ -92,7 +92,9 @@ function TagNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes page="tag" noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={tagNotes[0].id} />
+            {tagNotes.length !== 0 && (
+              <NotePage defaultNoteId={tagNotes[0].id} />
+            )}
           </div>
           <SidebarRightMenu />
         </div>
