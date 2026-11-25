@@ -29,7 +29,7 @@ function AllNotes() {
   });
 
   useEffect(() => {
-    if (pathLength === 2) {
+    if (pathLength === 2 && allNotes.length !== 0) {
       setCurrentNoteId(allNotes[0].id);
     }
   }, [allNotes, setCurrentNoteId,  pathLength]);
@@ -54,7 +54,7 @@ function AllNotes() {
     <>
       {location.pathname.includes("/all-notes/note-page") && (
         <div className="grow lg:hidden">
-          <NotePage defaultNoteId={allNotes[0].id} />
+          {allNotes.length !== 0 && <NotePage defaultNoteId={allNotes[0].id} />}
         </div>
       )}
       {!location.pathname.includes("/all-notes/note-page") && (
@@ -72,7 +72,7 @@ function AllNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes noteitemsArray={noteitemsArray} />
           <div className="grow">
-            <NotePage defaultNoteId={allNotes[0].id} />
+            {allNotes.length !== 0 && <NotePage defaultNoteId={allNotes[0].id} />}
           </div>
           <SidebarRightMenu />
         </div>
