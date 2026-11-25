@@ -64,15 +64,15 @@ function SettingsSidebar() {
         )}
       </Link>
       <hr className="text-[#E0E4EA] dark:text-[#232530]" />
-      <button
-        type="button"
+      <Link
+        to={'/login'}
         className="flex items-center rounded-[6px] p-[8px] hover:bg-[#F5F7FA] dark:hover:bg-[#232530]"
       >
         <SvgIconLogout className="size-[24px] stroke-[#0E121B] dark:stroke-[#E0E4EA]" />
         <p className="font-inter text-[14px] font-medium tracking-[-0.2px] text-[#2B303B] dark:text-white">
           Logout
         </p>
-      </button>
+      </Link>
     </div>
   );
 }

@@ -1,7 +1,13 @@
 import SvgIconGoogle from "../../icons/IconGoogle";
 import SvgLogo from "../../icons/Logo";
+import { Link, useNavigate } from "react-router";
 
 function Login() {
+  const navigate = useNavigate()
+
+  const handleLoginButton = () => {
+    navigate('/all-notes')
+  }
   return (
     <div className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]">
       <div className="flex w-full flex-col gap-[16px] rounded-[12px] bg-white px-[16px] py-[48px] sm:max-lg:max-w-[522px] sm:max-lg:px-[32px] lg:max-w-[540px] lg:px-[48px] dark:bg-[#0E121B]">
@@ -40,12 +46,11 @@ function Login() {
               >
                 Password
               </label>
-              <a
-                href=""
+              <Link to={'/forgot-password'}
                 className="font-inter text-[12px]/[140%] tracking-[0%] text-[#525866] underline hover:text-[#335CFF] active:text-[##525866] dark:text-[#99A0AE] dark:active:text-[#99A0AE]"
               >
                 Forgot
-              </a>
+              </Link>
             </div>
             <input
               type="password"
@@ -53,7 +58,7 @@ function Login() {
               className="h-[44px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:hover:bg-[#232530]"
             />
           </div>
-          <button className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
+          <button onClick={handleLoginButton} className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
             Login
           </button>
         </div>
@@ -73,9 +78,11 @@ function Login() {
         <div className="text-center">
           <p className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
             No account yet?{" "}
-            <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
-              Sign Up
-            </span>
+            <Link to={'/signup'}>
+              <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
+                Sign Up
+              </span>
+            </Link>
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
-// import { useTheme } from "../../store";
 import SvgLogo from "../../icons/Logo";
 import SvgIconInfo from "../../icons/IconInfo";
 import SvgIconGoogle from "../../icons/IconGoogle";
+import { Link } from "react-router";
 
 function Signup() {
   return (
@@ -71,9 +71,11 @@ function Signup() {
         <div className="text-center">
           <p className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
             Already have an account?{" "}
-            <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
-              Login
-            </span>
+            <Link to={"/login"}>
+              <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
+                Login
+              </span>
+            </Link>
           </p>
         </div>
       </div>

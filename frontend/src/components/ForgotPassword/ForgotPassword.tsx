@@ -1,6 +1,11 @@
 import SvgLogo from "../../icons/Logo";
+import { useNavigate } from "react-router";
 
 function ForgotPassword() {
+  const navigate = useNavigate();
+  const handleSendLinkButton = () => {
+    navigate('/reset-password')
+  }
   return (
     <div className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]">
       <div className="flex w-full flex-col gap-[16px] rounded-[12px] bg-white px-[16px] py-[40px] sm:py-[48px] sm:max-lg:max-w-[522px] sm:max-lg:px-[32px] lg:max-w-[540px] lg:px-[48px] dark:bg-[#0E121B]">
@@ -31,7 +36,7 @@ function ForgotPassword() {
               className="h-[42px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] font-inter text-[14px]/[130%] tracking-[-0.2px] placeholder:font-inter placeholder:text-[14px]/[130%] placeholder:tracking-[-0.2px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:placeholder:text-[#525866] dark:hover:bg-[#232530]"
             />
           </div>
-          <button className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
+          <button onClick={handleSendLinkButton} className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
             Send Reset Link
           </button>
         </div>

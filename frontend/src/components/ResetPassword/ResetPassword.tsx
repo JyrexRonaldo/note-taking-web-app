@@ -1,7 +1,13 @@
 import SvgLogo from "../../icons/Logo";
 import SvgIconInfo from "../../icons/IconInfo";
+import { useNavigate } from "react-router";
 
 function ResetPassword() {
+  const navigate = useNavigate();
+
+  const handleResetButton = () => {
+navigate('/login')
+  }
   return (
     <div className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]">
       <div className="flex w-full flex-col gap-[16px] rounded-[12px] bg-white px-[16px] py-[40px] sm:max-lg:max-w-[522px] sm:max-lg:px-[32px] lg:max-w-[540px] lg:px-[48px] dark:bg-[#0E121B]">
@@ -49,7 +55,7 @@ function ResetPassword() {
               className="h-[44px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:hover:bg-[#232530]"
             />
           </div>
-          <button className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
+          <button onClick={handleResetButton} className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
             Reset Password
           </button>
         </div>
