@@ -4,8 +4,10 @@ import {
   useAllNoteDataControls,
 } from "../../store";
 import SvgIconDelete from "../../icons/IconDelete";
+import { useNavigate } from "react-router";
 
 function DeleteModal() {
+  const navigate = useNavigate();
   const currentNoteId = useCurrentNoteId();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { deleteNote } = useAllNoteDataControls();
@@ -21,9 +23,16 @@ function DeleteModal() {
   };
 
   const handleDeleteButton = () => {
-    // console.log("Handle delete button");
     if (currentNoteId) {
-      deleteNote(currentNoteId)
+      deleteNote(currentNoteId);
+    }
+    setDeleteModalStatus(false);
+    navigate(-1)
+  };
+
+  const handleDesktopDeleteButton = () => {
+    if (currentNoteId) {
+      deleteNote(currentNoteId);
     }
     setDeleteModalStatus(false);
   };
@@ -59,9 +68,16 @@ function DeleteModal() {
             Cancel
           </button>
           <button
-            className="rounded-[8px] bg-[#FB3748] px-[16px] py-[12px] text-white"
+            className="rounded-[8px] bg-[#FB3748] px-[16px] py-[12px] text-white lg:hidden"
             type="button"
             onClick={handleDeleteButton}
+          >
+            Delete Note
+          </button>
+          <button
+            className="rounded-[8px] bg-[#FB3748] px-[16px] py-[12px] text-white max-lg:hidden"
+            type="button"
+            onClick={handleDesktopDeleteButton}
           >
             Delete Note
           </button>

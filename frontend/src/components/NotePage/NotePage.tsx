@@ -10,10 +10,10 @@ import SvgIconTag from "../../icons/IconTag";
 import SvgIconStatus from "../../icons/IconStatus";
 import SvgIconClock from "../../icons/IconClock";
 import { format } from "date-fns";
-import {  useAllNoteData } from "../../store";
+import { useAllNoteData } from "../../store";
 
 function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
-  const allNotesData = useAllNoteData()
+  const allNotesData = useAllNoteData();
   const params = useParams();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
@@ -21,9 +21,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
   const handleDelete = () => [setDeleteModalStatus(true)];
   const handleArchive = () => [setArchiveModalStatus(true)];
 
-  const selectedNoteData = allNotesData.find(
-    (note) => note.id === params.id,
-  );
+  const selectedNoteData = allNotesData.find((note) => note.id === params.id);
 
   const defaultNoteData = allNotesData.find(
     (note) => note.id === defaultNoteId,
