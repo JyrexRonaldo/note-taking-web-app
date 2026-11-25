@@ -10,7 +10,7 @@ import { faker } from "@faker-js/faker";
 function CreatePageContent({ isMobile }: { isMobile: boolean }) {
   const { addNoteData } = useAllNoteDataControls();
   const { register, handleSubmit, setValue } = useForm<NewNoteInputType>({
-    defaultValues: { title: "" },
+    defaultValues: { title: "", content: "", tags: "" },
   });
   const navigate = useNavigate();
   const backButtonHandler = (

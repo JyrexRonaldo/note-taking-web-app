@@ -1,6 +1,7 @@
 import {
   useDeleteModalStatusControls,
   useArchiveModalStatusControls,
+  useAllNoteDataControls,
 } from "../../store";
 import { Link, useParams, useLocation } from "react-router";
 import SvgIconArrowLeft from "../../icons/IconArrowLeft";
@@ -11,12 +12,18 @@ import SvgIconStatus from "../../icons/IconStatus";
 import SvgIconClock from "../../icons/IconClock";
 import { format } from "date-fns";
 import { useAllNoteData } from "../../store";
+import type { NewNoteInputType, NoteDataType } from "../../type";
+import { useForm, type SubmitHandler } from "react-hook-form";
 
 function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
+  const { register, handleSubmit, setValue } = useForm<NewNoteInputType>({
+    defaultValues: { title: "" },
+  });
   const allNotesData = useAllNoteData();
   const params = useParams();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
   const { setArchiveModalStatus } = useArchiveModalStatusControls();
+  const { updateNote } = useAllNoteDataControls();
 
   const handleDelete = () => [setDeleteModalStatus(true)];
   const handleArchive = () => [setArchiveModalStatus(true)];
@@ -51,9 +58,39 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
     lastEdited = format(new Date(defaultNoteData.lastEdited), "d LLL yyyy");
   }
 
+  const onSubmit: SubmitHandler<NewNoteInputType> = async (data) => {
+    if (selectedNoteData) {
+      const newNoteData: NoteDataType = {
+        ...data,
+        tags: data.tags.split(",").map((tag) => tag.trim()),
+        id: selectedNoteData?.id,
+        lastEdited: new Date(),
+        isArchived: false,
+      };
+      updateNote(newNoteData);
+    }
+
+    // navigate("/all-notes");
+  };
+
+  setValue(
+    "title",
+    `${selectedNoteData ? selectedNoteData?.title : defaultNoteData?.title}`,
+  );
+  setValue("tags", `${selectedNoteTags}`);
+  setValue(
+    "content",
+    `${
+      selectedNoteData ? selectedNoteData?.content : defaultNoteData?.content
+    }`,
+  );
+
   return (
     <>
-      <div className="flex min-h-full grow flex-col gap-[12px] px-[16px] py-[20px] sm:max-lg:px-[32px] sm:max-lg:py-[24px] lg:gap-[16px] lg:px-[24px] dark:py-[20px]">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex min-h-full grow flex-col gap-[12px] px-[16px] py-[20px] sm:max-lg:px-[32px] sm:max-lg:py-[24px] lg:gap-[16px] lg:px-[24px] dark:py-[20px]"
+      >
         <div className="flex justify-between border-b border-[#E0E4EA] pb-[12px] lg:hidden dark:border-[#232530]">
           <div>
             <Link to={goBackLink} className="flex items-center gap-[4px]">
@@ -85,7 +122,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
               Cancel
             </button>
             <button
-              type="button"
+              type="submit"
               className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#335CFF]"
             >
               Save Note
@@ -93,11 +130,18 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
           </div>
         </div>
         <div>
-          <p className="font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] text-[#0E121B] dark:text-[#FFFFFF]">
+          {/* <p className="font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] text-[#0E121B] dark:text-[#FFFFFF]">
             {selectedNoteData
               ? selectedNoteData?.title
               : defaultNoteData?.title}
-          </p>
+          </p> */}
+          <input
+            type="text"
+            className="w-full font-inter text-[24px]/[120%] font-bold tracking-[-0.5px] text-[#0E121B] outline-none placeholder:text-[#0E121B] dark:text-white dark:placeholder:text-white"
+            placeholder={"Enter a title..."}
+            id=""
+            {...register("title")}
+          />
         </div>
         <div className="flex flex-col gap-[4px]">
           <div className="flex gap-[8px]">
@@ -108,9 +152,19 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
               </p>
             </div>
             <div className="flex items-center">
-              <p className="font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#0E121B] sm:max-lg:text-[14px]/[130%] dark:text-[#FFFFFF]">
+              {/* <p className="font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#0E121B] sm:max-lg:text-[14px]/[130%] dark:text-[#FFFFFF]">
                 {selectedNoteTags}
-              </p>
+              </p> */}
+              <input
+                type="text"
+                // name=""
+                className="w-full font-inter text-[12px]/[120%] tracking-[-0.2px] text-[#0E121B] outline-none placeholder:text-[#99A0AE] sm:max-lg:text-[14px]/[130%] dark:text-white"
+                placeholder={
+                  "Add tags separated by commas (e.g. Work, Planning)"
+                }
+                id=""
+                {...register("tags")}
+              />
             </div>
           </div>
           {goBackLink === "/archived-notes" && (
@@ -143,16 +197,23 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
           </div>
         </div>
         <hr className="text-[#E0E4EA] dark:text-[#232530]" />
-        <pre className="grow font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#232530] dark:text-[#F3F5F8]">
+        {/* <pre className="grow font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#232530] dark:text-[#F3F5F8]">
           {selectedNoteData
             ? selectedNoteData?.content
             : defaultNoteData?.content}
-        </pre>
+        </pre> */}
+        <textarea
+          // name=""
+          id=""
+          className="grow resize-none font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#232530] outline-none placeholder:text-[#232530] dark:text-[#F3F5F8] dark:placeholder:text-[#F3F5F8]"
+          placeholder={"Start typing your note here…"}
+          {...register("content")}
+        ></textarea>
         <hr className="hidden text-[#E0E4EA] lg:block dark:text-[#232530]" />
         <div className="hidden gap-[16px] lg:flex">
           <button
             className="rounded-[8px] bg-[#335CFF] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]"
-            type="button"
+            type="submit"
           >
             Save Note
           </button>
@@ -163,7 +224,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
             Cancel
           </button>
         </div>
-      </div>
+      </form>
     </>
   );
 }

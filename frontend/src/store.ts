@@ -140,6 +140,7 @@ interface AllNoteStoreType {
     archiveNote: (noteId: string) => void;
     unArchiveNote: (noteId: string) => void;
     deleteNote: (noteId: string) => void;
+    updateNote: (noteId: NoteDataType) => void;
   };
 }
 
@@ -193,6 +194,22 @@ const useAllNoteDataStore = create<AllNoteStoreType>()((set) => {
             return note.id !== noteId;
           });
           return { allNotesData: newNoteList };
+        });
+      },
+      updateNote: (data) => {
+        return set((state) => {
+          let targetNote: NoteDataType | null = null;
+          const newNoteList = state.allNotesData.filter((note) => {
+            if (note.id === data.id) {
+              targetNote = data;
+            }
+            return note.id !== data.id;
+          });
+          if (targetNote) {
+            return { allNotesData: [...newNoteList, targetNote] };
+          } else {
+            return { allNotesData: newNoteList };
+          }
         });
       },
     },
