@@ -69,8 +69,20 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
       };
       updateNote(newNoteData);
     }
+  };
 
-    // navigate("/all-notes");
+  const handleCancelButton = () => {
+    setValue(
+      "title",
+      `${selectedNoteData ? selectedNoteData?.title : defaultNoteData?.title}`,
+    );
+    setValue("tags", `${selectedNoteTags}`);
+    setValue(
+      "content",
+      `${
+        selectedNoteData ? selectedNoteData?.content : defaultNoteData?.content
+      }`,
+    );
   };
 
   setValue(
@@ -118,6 +130,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
             <button
               type="button"
               className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]"
+              onClick={handleCancelButton}
             >
               Cancel
             </button>
@@ -220,6 +233,7 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
           <button
             className="rounded-[8px] bg-[#F3F5F8] px-[16px] py-[12px] font-inter text-[14px]/[120%] font-medium tracking-[-0.2px] text-[#525866] hover:bg-[#F5F7FA]"
             type="button"
+            onClick={handleCancelButton}
           >
             Cancel
           </button>
