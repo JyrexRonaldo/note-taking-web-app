@@ -11,13 +11,17 @@ import clsx from "clsx";
 import { useAllNoteData } from "../../store";
 
 function SidebarNavigation() {
-  const allNotesData = useAllNoteData()
+  const allNotesData = useAllNoteData();
   const location = useLocation();
   const allNotesSelected = location.pathname.includes("all-notes");
   const archivedNotesSelected = location.pathname.includes("archived-notes");
 
   let allTags: string[] = [];
-  allNotesData.forEach((note) => allTags.push(...note.tags));
+  allNotesData.forEach((note) => {
+    if (!note.isArchived) {
+      allTags.push(...note.tags);
+    }
+  });
   //This is used to remove duplicates
   allTags = [...new Set(allTags)].sort();
 
