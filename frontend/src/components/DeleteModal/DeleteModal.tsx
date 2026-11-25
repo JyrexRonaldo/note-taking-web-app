@@ -1,12 +1,14 @@
 import {
-  // useTheme,
   useDeleteModalStatusControls,
+  useCurrentNoteId,
+  useAllNoteDataControls,
 } from "../../store";
 import SvgIconDelete from "../../icons/IconDelete";
 
 function DeleteModal() {
-  // const theme = useTheme();
+  const currentNoteId = useCurrentNoteId();
   const { setDeleteModalStatus } = useDeleteModalStatusControls();
+  const { deleteNote } = useAllNoteDataControls();
 
   const handleDeleteModalStatus = (
     e:
@@ -16,6 +18,14 @@ function DeleteModal() {
     if (e.target === e.currentTarget) {
       setDeleteModalStatus(false);
     }
+  };
+
+  const handleDeleteButton = () => {
+    // console.log("Handle delete button");
+    if (currentNoteId) {
+      deleteNote(currentNoteId)
+    }
+    setDeleteModalStatus(false);
   };
 
   return (
@@ -51,6 +61,7 @@ function DeleteModal() {
           <button
             className="rounded-[8px] bg-[#FB3748] px-[16px] py-[12px] text-white"
             type="button"
+            onClick={handleDeleteButton}
           >
             Delete Note
           </button>
