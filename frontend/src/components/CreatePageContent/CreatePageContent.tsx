@@ -27,7 +27,9 @@ function CreatePageContent({ isMobile }: { isMobile: boolean }) {
   const onSubmit: SubmitHandler<NewNoteInputType> = async (data) => {
     const newNoteData: NoteDataType = {
       ...data,
-      tags: data.tags.split(",").map((tag) => tag.trim()),
+      tags: data.tags
+          .split(",")
+          .map((tag) => tag.trim().charAt(0).toUpperCase() + tag.trim().slice(1)),
       id: self.crypto.randomUUID(),
       lastEdited: new Date(),
       isArchived: false,

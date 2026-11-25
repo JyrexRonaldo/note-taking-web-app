@@ -31,7 +31,7 @@ function TagNotes() {
   });
 
   useEffect(() => {
-    if (pathLength === 4 && tagNotes.length !== 0) {
+    if (tagNotes.length !== 0) {
       setCurrentNoteId(tagNotes[0].id);
     }
   }, [setCurrentNoteId, tagNotes, pathLength]);

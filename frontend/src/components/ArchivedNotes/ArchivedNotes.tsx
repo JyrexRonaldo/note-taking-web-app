@@ -28,7 +28,7 @@ function ArchivedNotes() {
   });
 
   useEffect(() => {
-      if (pathLength === 2 && archivedNotes.length !== 0) {
+      if (archivedNotes.length !== 0) {
         setCurrentNoteId(archivedNotes[0].id);
       }
     }, [archivedNotes, setCurrentNoteId, pathLength]);

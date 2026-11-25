@@ -62,8 +62,25 @@ function NotePage({ defaultNoteId = null }: { defaultNoteId?: string | null }) {
     if (selectedNoteData) {
       const newNoteData: NoteDataType = {
         ...data,
-        tags: data.tags.split(",").map((tag) => tag.trim()),
+        tags: data.tags
+          .split(",")
+          .map(
+            (tag) => tag.trim().charAt(0).toUpperCase() + tag.trim().slice(1),
+          ),
         id: selectedNoteData?.id,
+        lastEdited: new Date(),
+        isArchived: false,
+      };
+      updateNote(newNoteData);
+    } else if (defaultNoteData) {
+      const newNoteData: NoteDataType = {
+        ...data,
+        tags: data.tags
+          .split(",")
+          .map(
+            (tag) => tag.trim().charAt(0).toUpperCase() + tag.trim().slice(1),
+          ),
+        id: defaultNoteData?.id,
         lastEdited: new Date(),
         isArchived: false,
       };

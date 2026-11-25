@@ -33,10 +33,10 @@ function Search() {
   }
 
   useEffect(() => {
-    if (pathLength === 2 && foundNotes.length !== 0) {
+    if (foundNotes.length !== 0) {
       setCurrentNoteId(foundNotes[0].id);
     }
-  }, []);
+  }, [pathLength, foundNotes, setCurrentNoteId]);
 
   const noteitemsArray: React.JSX.Element[] = [];
   foundNotes.forEach((note, index) => {

@@ -29,7 +29,7 @@ function AllNotes() {
   });
 
   useEffect(() => {
-    if (pathLength === 2 && allNotes.length !== 0) {
+    if (allNotes.length !== 0) {
       setCurrentNoteId(allNotes[0].id);
     }
   }, [allNotes, setCurrentNoteId,  pathLength]);
