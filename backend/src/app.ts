@@ -1,11 +1,14 @@
 import { loadEnvFile } from "node:process";
 import express from "express";
 import { type Request, type Response } from "express";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "../config/auth.ts";
 loadEnvFile();
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
+
+app.all("/api/auth/*", toNodeHandler(auth));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
