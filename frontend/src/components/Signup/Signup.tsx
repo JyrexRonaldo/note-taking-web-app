@@ -2,10 +2,31 @@ import SvgLogo from "../../icons/Logo";
 import SvgIconInfo from "../../icons/IconInfo";
 import SvgIconGoogle from "../../icons/IconGoogle";
 import { Link } from "react-router";
+import { useForm, type SubmitHandler } from "react-hook-form";
 
 function Signup() {
+  const { register, handleSubmit } = useForm<{
+    email: string;
+    password: string;
+  }>({
+    defaultValues: { email: "", password: "" },
+  });
+
+  const onSubmit: SubmitHandler<{
+    email: string;
+    password: string;
+  }> = async (data) => {
+    console.log({ data });
+    
+  };
+
+  
+
   return (
-    <div className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]"
+    >
       <div className="flex w-full flex-col gap-[16px] rounded-[12px] bg-white px-[16px] py-[48px] sm:max-lg:max-w-[522px] sm:max-lg:px-[32px] lg:max-w-[540px] lg:px-[48px] dark:bg-[#0E121B]">
         <div className="flex w-full items-center justify-center">
           <SvgLogo className="h-[28px] w-[95px] fill-[#0E121B] dark:fill-[#FFFFFF]" />
@@ -31,6 +52,7 @@ function Signup() {
               id="email"
               placeholder="email@example.com"
               className="h-[42px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] placeholder:font-inter placeholder:text-[14px]/[130%] placeholder:tracking-[-0.2px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:placeholder:text-[#525866] dark:hover:bg-[#232530]"
+              {...register("email")}
             />
           </div>
           <div className="flex flex-col gap-[6px]">
@@ -44,6 +66,7 @@ function Signup() {
               type="password"
               id="password"
               className="h-[44px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:hover:bg-[#232530]"
+              {...register("password")}
             />
             <div className="flex items-center gap-[8px]">
               <SvgIconInfo className="size-[16px] stroke-[#525866] dark:stroke-[#99A0AE]" />
@@ -79,7 +102,7 @@ function Signup() {
           </p>
         </div>
       </div>
-    </div>
+    </form>
   );
 }
 
