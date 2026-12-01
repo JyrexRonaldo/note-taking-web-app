@@ -1,10 +1,12 @@
 import SvgLogo from "../../icons/Logo";
 import SvgIconInfo from "../../icons/IconInfo";
 import SvgIconGoogle from "../../icons/IconGoogle";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { signUp } from "../../auth-client";
 
 function Signup() {
+  const navigate = useNavigate()
   const { register, handleSubmit } = useForm<{
     email: string;
     password: string;
@@ -15,12 +17,22 @@ function Signup() {
   const onSubmit: SubmitHandler<{
     email: string;
     password: string;
-  }> = async (data) => {
-    console.log({ data });
-    
+  }> = async ({ email, password }) => {
+    const { data, error } = await signUp.email(
+      {
+        email,
+        password,
+        name: "user",
+      },
+      {
+        onSuccess: (ctx) => {
+          console.log(ctx);
+          navigate("/all-notes")
+        },
+      },
+    );
+    console.log({ data, error });
   };
-
-  
 
   return (
     <form
@@ -52,6 +64,7 @@ function Signup() {
               id="email"
               placeholder="email@example.com"
               className="h-[42px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] placeholder:font-inter placeholder:text-[14px]/[130%] placeholder:tracking-[-0.2px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:placeholder:text-[#525866] dark:hover:bg-[#232530]"
+              autoComplete="email"
               {...register("email")}
             />
           </div>
@@ -66,6 +79,7 @@ function Signup() {
               type="password"
               id="password"
               className="h-[44px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:hover:bg-[#232530]"
+              autoComplete="current-password"
               {...register("password")}
             />
             <div className="flex items-center gap-[8px]">
