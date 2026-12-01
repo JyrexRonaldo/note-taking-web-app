@@ -3,10 +3,13 @@ import express from "express";
 import { type Request, type Response } from "express";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "../config/auth.ts";
+import cors from "cors";
 loadEnvFile();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(cors({ origin: true, credentials: true }));
 
 app.all("/api/auth/*", toNodeHandler(auth));
 
