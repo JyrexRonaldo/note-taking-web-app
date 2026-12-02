@@ -1,6 +1,6 @@
 import data from "./../../frontend/src/data.ts";
 import db from "./drizzle.ts";
-import { notesTable } from "../src/db/schema.ts";
+import { note } from "../db/schema.ts";
 import z from "zod";
 
 const Note = z.object({
@@ -24,7 +24,7 @@ const allNotes = data.notes.map((note) => {
 // console.log(allNotes)
 
 async function populateDb() {
-  await db.insert(notesTable).values(allNotes);
+  await db.insert(note).values(allNotes);
 }
 
 await populateDb();

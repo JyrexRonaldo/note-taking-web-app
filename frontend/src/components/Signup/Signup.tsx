@@ -4,20 +4,15 @@ import SvgIconGoogle from "../../icons/IconGoogle";
 import { Link, useNavigate } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { signUp } from "../../auth-client";
+import type { UserAuthType } from "../../type";
 
 function Signup() {
   const navigate = useNavigate()
-  const { register, handleSubmit } = useForm<{
-    email: string;
-    password: string;
-  }>({
+  const { register, handleSubmit } = useForm<UserAuthType>({
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit: SubmitHandler<{
-    email: string;
-    password: string;
-  }> = async ({ email, password }) => {
+  const onSubmit: SubmitHandler<UserAuthType> = async ({ email, password }) => {
     const { data, error } = await signUp.email(
       {
         email,

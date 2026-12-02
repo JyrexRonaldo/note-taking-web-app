@@ -1,15 +1,37 @@
 import SvgIconGoogle from "../../icons/IconGoogle";
 import SvgLogo from "../../icons/Logo";
 import { Link, useNavigate } from "react-router";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import type { UserAuthType } from "../../type";
+import { signIn } from "../../auth-client";
 
 function Login() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const { register, handleSubmit } = useForm<UserAuthType>({
+    defaultValues: { email: "", password: "" },
+  });
 
-  const handleLoginButton = () => {
-    navigate('/all-notes')
-  }
+  const onSubmit: SubmitHandler<UserAuthType> = async ({ email, password }) => {
+    // const { data, error } =
+     await signIn.email(
+      {
+        email,
+        password,
+      },
+      {
+        onSuccess: () => {
+          navigate("/all-notes");
+        },
+      },
+    );
+    
+  };
+
   return (
-    <div className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex h-screen items-center justify-center bg-[#F3F5F8] px-[16px] py-[10px] dark:bg-[#2B303B]"
+    >
       <div className="flex w-full flex-col gap-[16px] rounded-[12px] bg-white px-[16px] py-[48px] sm:max-lg:max-w-[522px] sm:max-lg:px-[32px] lg:max-w-[540px] lg:px-[48px] dark:bg-[#0E121B]">
         <div className="flex w-full items-center justify-center">
           {/* <img src={logoUrl} alt="notes" /> */}
@@ -34,8 +56,10 @@ function Login() {
             <input
               type="email"
               id="email"
+              autoComplete="email"
               placeholder="email@example.com"
               className="h-[42px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] placeholder:font-inter placeholder:text-[14px]/[130%] placeholder:tracking-[-0.2px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:placeholder:text-[#525866] dark:hover:bg-[#232530]"
+              {...register("email")}
             />
           </div>
           <div className="flex flex-col gap-[6px]">
@@ -46,7 +70,8 @@ function Login() {
               >
                 Password
               </label>
-              <Link to={'/forgot-password'}
+              <Link
+                to={"/forgot-password"}
                 className="font-inter text-[12px]/[140%] tracking-[0%] text-[#525866] underline hover:text-[#335CFF] active:text-[##525866] dark:text-[#99A0AE] dark:active:text-[#99A0AE]"
               >
                 Forgot
@@ -56,9 +81,14 @@ function Login() {
               type="password"
               id="password"
               className="h-[44px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:hover:bg-[#232530]"
+              autoComplete="current-password"
+              {...register("password")}
             />
           </div>
-          <button onClick={handleLoginButton} className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
+          <button
+            type="button"
+            className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]"
+          >
             Login
           </button>
         </div>
@@ -78,7 +108,7 @@ function Login() {
         <div className="text-center">
           <p className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
             No account yet?{" "}
-            <Link to={'/signup'}>
+            <Link to={"/signup"}>
               <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
                 Sign Up
               </span>
@@ -86,7 +116,7 @@ function Login() {
           </p>
         </div>
       </div>
-    </div>
+    </form>
   );
 }
 

@@ -21,3 +21,8 @@ export type SideBarNoteDataType = {
   tags: string[];
   lastEdited: string | Date;
 };
+
+export type UserAuthType = {
+  email: string;
+  password: string;
+};
