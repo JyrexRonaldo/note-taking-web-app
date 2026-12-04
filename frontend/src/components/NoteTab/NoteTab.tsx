@@ -35,12 +35,11 @@ function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
     pageLink = "all-notes";
   }
 
-  const selected = locationSegments[locationSegments.length - 1] == `${id}` 
-
+  const selected = locationSegments[locationSegments.length - 1] == `${id}`;
 
   const noteTabButtonhandler = () => {
     navigate(`/${pageLink}/note-page/${id}`);
-    setCurrentNoteId(id)
+    setCurrentNoteId(id);
   };
 
   const lastSegment = locationSegments[locationSegments.length - 1];
@@ -68,7 +67,9 @@ function NoteTab({ id, title, tags, lastEdited }: SideBarNoteDataType) {
       <p className="font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-[#0E121B] dark:text-white">
         {title}
       </p>
-      <div className="flex gap-[4px]">{tagElementsArray}</div>
+      <div className="flex scrollbar-none gap-[4px] overflow-scroll">
+        {tagElementsArray}
+      </div>
       <p className="font-inter text-[12px]/[120%] tracking-[0.2px] text-[#2B303B] dark:text-[#E0E4EA]">
         {lastEdited}
       </p>

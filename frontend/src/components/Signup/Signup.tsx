@@ -7,13 +7,22 @@ import { signUp } from "../../auth-client";
 import type { UserAuthType } from "../../type";
 
 function Signup() {
-  const navigate = useNavigate()
-  const { register, handleSubmit } = useForm<UserAuthType>({
+  const navigate = useNavigate();
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<UserAuthType>({
     defaultValues: { email: "", password: "" },
   });
 
   const onSubmit: SubmitHandler<UserAuthType> = async ({ email, password }) => {
-    const { data, error } = await signUp.email(
+    if (password.length < 8) {
+      setError("password", { type: "manual", message: "Too short" });
+      return;
+    }
+    const { error } = await signUp.email(
       {
         email,
         password,
@@ -22,11 +31,13 @@ function Signup() {
       {
         onSuccess: (ctx) => {
           console.log(ctx);
-          navigate("/all-notes")
+          navigate("/all-notes");
         },
       },
     );
-    console.log({ data, error });
+    if (error) {
+      setError("email", { type: "manual", message: "Invalid email address" });
+    }
   };
 
   return (
@@ -62,6 +73,11 @@ function Signup() {
               autoComplete="email"
               {...register("email")}
             />
+            {errors.email && (
+              <p className="ml-[10px] text-xs text-red-600">
+                {errors.email?.message}
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-[6px]">
             <label
@@ -77,12 +93,24 @@ function Signup() {
               autoComplete="current-password"
               {...register("password")}
             />
-            <div className="flex items-center gap-[8px]">
+            {/* <div className="flex items-center gap-[8px]">
               <SvgIconInfo className="size-[16px] stroke-[#525866] dark:stroke-[#99A0AE]" />
               <p className="font-inter text-[12px]/[140%] font-normal tracking-[0px] dark:text-[#99A0AE]">
                 At least 8 characters
               </p>
-            </div>
+            </div> */}
+            {errors.password ? (
+              <p className="ml-[10px] text-xs text-red-600">
+                {errors.password?.message}
+              </p>
+            ) : (
+              <div className="flex items-center gap-[8px]">
+                <SvgIconInfo className="size-[16px] stroke-[#525866] dark:stroke-[#99A0AE]" />
+                <p className="font-inter text-[12px]/[140%] font-normal tracking-[0px] dark:text-[#99A0AE]">
+                  At least 8 characters
+                </p>
+              </div>
+            )}
           </div>
           <button className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]">
             Sign up
