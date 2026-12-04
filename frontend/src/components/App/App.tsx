@@ -1,20 +1,15 @@
 import { useEffect } from "react";
-// import Header from "../Header/Header";
-// import MenuBar from "../MenuBar/MenuBar";
-// import Settings from "../Settings/Settings";
-// import Tags from "../Tags/Tags";
-// import ArchivedNotes from "../ArchivedNotes/ArchivedNotes";
-// import Search from "../Search/Search";
-// import AllNotes from "../AllNotes/AllNotest";
-import { useTheme } from "../../store";
-import { Outlet } from "react-router";
-// import DeleteModal from "../DeleteModal/DeleteModal";
+import { useTheme, useAllNoteDataControls } from "../../store";
+import { Outlet, useNavigate } from "react-router";
 import data from "../../data";
-import { useAllNoteDataControls } from "../../store";
+import { useSession } from "../../auth-client";
 
 function App() {
   const theme = useTheme();
   const { setAllNoteData } = useAllNoteDataControls();
+  const navigate = useNavigate();
+  const { data: session } = useSession();
+  
 
   useEffect(() => {
     if (theme === "dark") {
@@ -30,9 +25,12 @@ function App() {
         (!("theme" in localStorage) &&
           window.matchMedia("(prefers-color-scheme: dark)").matches),
     );
-  }, [theme]);
+    if (session === null) {
+      navigate("/login");
+    }
+  }, [theme, navigate, session]);
 
-  setAllNoteData(data.notes)
+  setAllNoteData(data.notes);
 
   return (
     <>

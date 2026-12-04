@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 import SvgIconSun from "../../icons/IconSun";
 import SvgIconFont from "../../icons/IconFont";
 import SvgIconLock from "../../icons/IconLock";
@@ -9,12 +9,10 @@ import { signOut } from "../../auth-client";
 
 function SettingsSidebar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const selectedSetting = location.pathname.split("/")[2];
 
   const signOutHandler = async () => {
     await signOut();
-    navigate("/login");
   };
 
   const unSelectedStyle =
