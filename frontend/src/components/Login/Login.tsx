@@ -7,13 +7,18 @@ import { signIn } from "../../auth-client";
 
 function Login() {
   const navigate = useNavigate();
-  const { register, handleSubmit } = useForm<UserAuthType>({
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<UserAuthType>({
     defaultValues: { email: "", password: "" },
   });
 
   const onSubmit: SubmitHandler<UserAuthType> = async ({ email, password }) => {
     // const { data, error } =
-     await signIn.email(
+    const { error } = await signIn.email(
       {
         email,
         password,
@@ -24,7 +29,14 @@ function Login() {
         },
       },
     );
-    
+
+    switch (error?.code) {
+      case "INVALID_EMAIL":
+        setError("email", { type: "manual", message: error.message });
+        break;
+      case "INVALID_EMAIL_OR_PASSWORD":
+        setError("password", { type: "manual", message: error.message });
+    }
   };
 
   return (
@@ -61,6 +73,11 @@ function Login() {
               className="h-[42px] rounded-[8px] border border-[#CACFD8] px-[16px] py-[12px] placeholder:font-inter placeholder:text-[14px]/[130%] placeholder:tracking-[-0.2px] hover:bg-[#F5F7FA] dark:border-[#525866] dark:text-white dark:placeholder:text-[#525866] dark:hover:bg-[#232530]"
               {...register("email")}
             />
+            {errors.email && (
+              <p className="ml-[10px] text-xs text-red-600">
+                {errors.email?.message}
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-[6px]">
             <div className="flex items-center justify-between">
@@ -84,6 +101,11 @@ function Login() {
               autoComplete="current-password"
               {...register("password")}
             />
+            {errors.password && (
+              <p className="ml-[10px] text-xs text-red-600">
+                {errors.password?.message}
+              </p>
+            )}
           </div>
           <button
             type="submit"
