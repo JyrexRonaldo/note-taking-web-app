@@ -1,15 +1,21 @@
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import SvgIconSun from "../../icons/IconSun";
 import SvgIconFont from "../../icons/IconFont";
 import SvgIconLock from "../../icons/IconLock";
 import SvgIconLogout from "../../icons/IconLogout";
 import SvgIconChevronRight from "../../icons/IconChevronRight";
-import { useLocation } from "react-router";
 import clsx from "clsx";
+import { signOut } from "../../auth-client";
 
 function SettingsSidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
   const selectedSetting = location.pathname.split("/")[2];
+
+  const signOutHandler = async () => {
+    await signOut();
+    navigate("/login");
+  };
 
   const unSelectedStyle =
     "flex items-center rounded-[6px] p-[8px] hover:bg-[#F5F7FA] dark:hover:bg-[#232530]";
@@ -64,15 +70,16 @@ function SettingsSidebar() {
         )}
       </Link>
       <hr className="text-[#E0E4EA] dark:text-[#232530]" />
-      <Link
-        to={'/login'}
+      <button
+        type="button"
         className="flex items-center rounded-[6px] p-[8px] hover:bg-[#F5F7FA] dark:hover:bg-[#232530]"
+        onClick={signOutHandler}
       >
         <SvgIconLogout className="size-[24px] stroke-[#0E121B] dark:stroke-[#E0E4EA]" />
         <p className="font-inter text-[14px] font-medium tracking-[-0.2px] text-[#2B303B] dark:text-white">
           Logout
         </p>
-      </Link>
+      </button>
     </div>
   );
 }

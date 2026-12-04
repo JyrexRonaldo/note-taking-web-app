@@ -86,7 +86,7 @@ function Login() {
             />
           </div>
           <button
-            type="button"
+            type="submit"
             className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]"
           >
             Login
