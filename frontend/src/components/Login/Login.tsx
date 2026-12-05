@@ -36,6 +36,7 @@ function Login() {
         break;
       case "INVALID_EMAIL_OR_PASSWORD":
         setError("password", { type: "manual", message: error.message });
+        break;
     }
   };
 

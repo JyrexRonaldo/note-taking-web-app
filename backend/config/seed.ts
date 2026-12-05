@@ -9,6 +9,7 @@ const Note = z.object({
   content: z.string(),
   lastEdited: z.coerce.date(),
   isArchived: z.boolean(),
+  userId: z.coerce.string(),
 });
 
 const allNotes = data.notes.map((note) => {
@@ -18,10 +19,9 @@ const allNotes = data.notes.map((note) => {
     content: note.content,
     lastEdited: note.lastEdited,
     isArchived: note.isArchived,
+    userId: "HZIqs8wlSysDEgld3ruFrP4shZgS2SvB",
   });
 });
-
-// console.log(allNotes)
 
 async function populateDb() {
   await db.insert(note).values(allNotes);

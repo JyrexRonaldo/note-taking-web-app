@@ -14,6 +14,9 @@ export const note = pgTable("notes", {
   content: text().notNull(),
   lastEdited: timestamp("last_visited", { mode: "date" }),
   isArchived: boolean("is_archived").default(false),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
 });
 
 export const user = pgTable("user", {
@@ -100,6 +103,10 @@ export const relations = defineRelations(
         from: r.user.id,
         to: r.account.userId,
       }),
+      notes: r.many.note({
+        from: r.user.id,
+        to: r.note.userId,
+      }),
     },
     session: {
       user: r.one.user({
@@ -110,6 +117,12 @@ export const relations = defineRelations(
     account: {
       user: r.one.user({
         from: r.account.userId,
+        to: r.user.id,
+      }),
+    },
+    note: {
+      user: r.one.user({
+        from: r.note.userId,
         to: r.user.id,
       }),
     },

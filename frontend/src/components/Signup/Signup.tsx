@@ -18,10 +18,6 @@ function Signup() {
   });
 
   const onSubmit: SubmitHandler<UserAuthType> = async ({ email, password }) => {
-    if (password.length < 8) {
-      setError("password", { type: "manual", message: "Too short" });
-      return;
-    }
     const { error } = await signUp.email(
       {
         email,
@@ -35,8 +31,25 @@ function Signup() {
         },
       },
     );
-    if (error) {
-      setError("email", { type: "manual", message: "Invalid email address" });
+
+    switch (error?.code) {
+      case "INVALID_EMAIL":
+        setError("email", { type: "manual", message: error.message });
+        break;
+      case "INVALID_EMAIL_OR_PASSWORD":
+        setError("password", { type: "manual", message: error.message });
+        break;
+      case "VALIDATION_ERROR":
+        if (error.message?.includes("[body.email]")) {
+          setError("email", { type: "manual", message: error.message.split(";")[0] });
+        } else {
+          setError("password", { type: "manual", message: error.message });
+        }
+        console.log("yey");
+        break;
+      case "PASSWORD_TOO_SHORT":
+        setError("password", { type: "manual", message: error.message });
+        break;
     }
   };
 
