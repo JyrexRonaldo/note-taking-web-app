@@ -11,6 +11,7 @@ import {
 export const note = pgTable("notes", {
   id: varchar().primaryKey(),
   title: varchar({ length: 255 }).notNull(),
+  tags: text("tags").array(),
   content: text().notNull(),
   lastEdited: timestamp("last_visited", { mode: "date" }),
   isArchived: boolean("is_archived").default(false),

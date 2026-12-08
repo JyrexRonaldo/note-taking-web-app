@@ -41,7 +41,10 @@ function Signup() {
         break;
       case "VALIDATION_ERROR":
         if (error.message?.includes("[body.email]")) {
-          setError("email", { type: "manual", message: error.message.split(";")[0] });
+          setError("email", {
+            type: "manual",
+            message: error.message.split(";")[0],
+          });
         } else {
           setError("password", { type: "manual", message: error.message });
         }
@@ -49,6 +52,9 @@ function Signup() {
         break;
       case "PASSWORD_TOO_SHORT":
         setError("password", { type: "manual", message: error.message });
+        break;
+      case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
+        setError("email", { type: "manual", message: error.message });
         break;
     }
   };
