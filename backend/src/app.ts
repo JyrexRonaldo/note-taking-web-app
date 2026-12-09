@@ -46,6 +46,6 @@ app.listen(PORT, (error: unknown) => {
   if (error instanceof Error) {
     console.log(errorMessage + error.message);
   }
-  console.log(process.env.PORT);
+
   console.log(`My Express app - listening on port ${PORT}!`);
 });

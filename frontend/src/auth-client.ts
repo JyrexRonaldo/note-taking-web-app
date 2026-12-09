@@ -8,8 +8,10 @@ const authClient = createAuthClient({
 export const {
   signIn,
   signUp,
+  resetPassword,
   signOut,
   useSession,
   getSession,
   changePassword,
+  requestPasswordReset,
 } = authClient;

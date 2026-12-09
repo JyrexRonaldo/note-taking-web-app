@@ -107,14 +107,6 @@ const routes = [
         element: <Login />,
       },
       {
-        path: "/reset-password",
-        element: <ResetPassword />,
-      },
-      {
-        path: "/forgot-password",
-        element: <ForgotPassword />,
-      },
-      {
         path: "/delete",
         element: <DeleteModal />,
       },
@@ -127,6 +119,14 @@ const routes = [
         element: <Toast />,
       },
     ],
+  },
+  {
+    path: "/reset-password",
+    element: <ResetPassword />,
+  },
+  {
+    path: "/forgot-password",
+    element: <ForgotPassword />,
   },
 ];
 

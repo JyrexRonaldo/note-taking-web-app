@@ -19,6 +19,7 @@
   "type": "module",
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
+    "@emailjs/nodejs": "^5.0.2",
     "@types/cors": "^2.8.19",
     "better-auth": "^1.7.28",
     "cors": "^2.8.6",

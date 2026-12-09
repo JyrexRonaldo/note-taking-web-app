@@ -110,7 +110,7 @@ function Login() {
           </div>
           <button
             type="submit"
-            className="h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]"
+            className="cursor-pointer h-[44px] rounded-[8px] bg-[#335CFF] font-inter text-[16px]/[120%] font-semibold tracking-[-0.3px] text-white hover:bg-[#2547D0] active:bg-[#335CFF]"
           >
             Login
           </button>
@@ -119,8 +119,7 @@ function Login() {
           <p className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
             Or log in with:
           </p>
-          <button className="flex items-center justify-center rounded-[12px] border-1 border-[#CACFD8] px-[12px] py-[16px] hover:bg-[#F5F7FA] active:bg-white dark:border-[#525866] dark:hover:bg-[#232530] dark:active:bg-[#0E121B]">
-            {/* <img src={googleIconUrl} alt="" /> */}
+          <button className="flex cursor-pointer items-center justify-center rounded-[12px] border-1 border-[#CACFD8] px-[12px] py-[16px] hover:bg-[#F5F7FA] active:bg-white dark:border-[#525866] dark:hover:bg-[#232530] dark:active:bg-[#0E121B]">
             <SvgIconGoogle className="h-[25px] w-[24px] fill-[#0E121B] dark:fill-[#FFFFFF]" />
             <p className="px-[16px] font-inter text-[16px]/[100%] font-medium tracking-[0.5px] dark:text-white">
               Google
@@ -132,7 +131,7 @@ function Login() {
           <p className="font-inter text-[14px]/[130%] tracking-[-0.2px] text-[#525866] dark:text-[#CACFD8]">
             No account yet?{" "}
             <Link to={"/signup"}>
-              <span className="text-[#0E121B] hover:text-[#335CFF] dark:text-white">
+              <span className="cursor-pointer text-[#0E121B] hover:text-[#335CFF] dark:text-white">
                 Sign Up
               </span>
             </Link>
