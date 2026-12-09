@@ -17,11 +17,13 @@ function SidebarNavigation() {
   const archivedNotesSelected = location.pathname.includes("archived-notes");
 
   let allTags: string[] = [];
-  allNotesData.forEach((note) => {
-    if (!note.isArchived) {
-      allTags.push(...note.tags);
-    }
-  });
+  if (allNotesData) {
+    allNotesData.forEach((note) => {
+      if (!note.isArchived) {
+        allTags.push(...note.tags);
+      }
+    });
+  }
   //This is used to remove duplicates
   allTags = [...new Set(allTags)].sort();
 

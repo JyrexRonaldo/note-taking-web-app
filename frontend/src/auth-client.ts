@@ -5,4 +5,11 @@ const authClient = createAuthClient({
   baseURL: import.meta.env.VITE_BACKEND_DOMAIN,
 });
 
-export const { signIn, signUp, signOut, useSession, getSession } = authClient;
+export const {
+  signIn,
+  signUp,
+  signOut,
+  useSession,
+  getSession,
+  changePassword,
+} = authClient;

@@ -17,22 +17,24 @@ function AllNotes() {
   const noteitemsArray: React.JSX.Element[] = [];
 
   const allNotes: SideBarNoteDataType[] = [];
-  allNotesData.forEach((note) => {
-    if (!note.isArchived) {
-      allNotes.push({
-        id: note.id,
-        title: note.title,
-        tags: note.tags,
-        lastEdited: note.lastEdited,
-      });
-    }
-  });
+  if (allNotesData) {
+    allNotesData.forEach((note) => {
+      if (!note.isArchived) {
+        allNotes.push({
+          id: note.id,
+          title: note.title,
+          tags: note.tags,
+          lastEdited: note.lastEdited,
+        });
+      }
+    });
+  }
 
   useEffect(() => {
     if (allNotes.length !== 0) {
       setCurrentNoteId(allNotes[0].id);
     }
-  }, [allNotes, setCurrentNoteId,  pathLength]);
+  }, [allNotes, setCurrentNoteId, pathLength]);
 
   allNotes.forEach((note, index) => {
     noteitemsArray.push(
@@ -72,7 +74,9 @@ function AllNotes() {
         <div className="flex h-full pr-[32px]">
           <SidebarAllNotes noteitemsArray={noteitemsArray} />
           <div className="grow">
-            {allNotes.length !== 0 && <NotePage defaultNoteId={allNotes[0].id} />}
+            {allNotes.length !== 0 && (
+              <NotePage defaultNoteId={allNotes[0].id} />
+            )}
           </div>
           <SidebarRightMenu />
         </div>

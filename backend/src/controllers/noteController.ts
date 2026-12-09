@@ -6,12 +6,13 @@ import { eq } from "drizzle-orm";
 const getAllNotes = async (req: Request, res: Response) => {
   let allNotes;
   if (req.user) {
-    allNotes = await db
-      .select()
-      .from(note)
-      .where(eq(note.userId, req.user.id));
+    allNotes = await db.select().from(note).where(eq(note.userId, req.user.id));
   }
-  res.json(allNotes);
+  if (allNotes) {
+    res.json(allNotes);
+  } else {
+    res.json([]);
+  }
 };
 
 export default { getAllNotes };
