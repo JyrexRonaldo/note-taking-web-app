@@ -1,8 +1,9 @@
 import { loadEnvFile } from "node:process";
 import express from "express";
-import { type Request, type Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "../config/auth.ts";
+import { fromNodeHeaders } from "better-auth/node";
 import cors from "cors";
 import noteRouter from "./routes/noteRouter.ts";
 loadEnvFile();
@@ -16,6 +17,24 @@ app.all("/api/auth/{*any}", toNodeHandler(auth));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(async (req: Request, _res: Response, next: NextFunction) => {
+  try {
+    const session = await auth.api.getSession({
+      headers: fromNodeHeaders(req.headers),
+    });
+    if (session) {
+      req.user = session.user;
+      req.session = session.session;
+    } else {
+      req.user = null;
+      req.session = null;
+    }
+    next();
+  } catch (error) {
+    console.log(error);
+  }
+});
 
 app.use("/notes", noteRouter);
 app.get("/", (_req: Request, res: Response) => {
