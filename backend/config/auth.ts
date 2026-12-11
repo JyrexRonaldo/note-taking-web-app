@@ -22,8 +22,8 @@ export const auth = betterAuth({
       };
       await emailjs
         .send("test_project_service", "template_reset", templateParams, {
-          publicKey: process.env.EMAILJS_PUBLIC_KEY,
-          privateKey: process.env.EMAILJS_PRIVATE_KEY,
+          // publicKey: process.env.EMAILJS_PUBLIC_KEY,
+          // privateKey: process.env.EMAILJS_PRIVATE_KEY,
         })
         .then(
           (response) => {

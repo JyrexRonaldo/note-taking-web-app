@@ -1,5 +1,6 @@
 import SvgLogo from "../../icons/Logo";
 import { requestPasswordReset } from "../../auth-client";
+import { useState } from "react";
 import {
   useForm,
   type SubmitHandler,
@@ -7,6 +8,7 @@ import {
 } from "react-hook-form";
 
 function ForgotPassword() {
+  const [successMessage, setSuccessMessage] = useState("");
   const {
     register,
     handleSubmit,
@@ -19,19 +21,28 @@ function ForgotPassword() {
       email: "",
     },
   });
-  
+
   const onSubmit: SubmitHandler<{
     email: string;
   }> = async ({ email }) => {
-    requestPasswordReset({
+    const { data, error } = await requestPasswordReset({
       email: email,
       redirectTo: `${window.location.origin}/reset-password`,
     });
+    console.log({ data, error });
+    if (data?.status) {
+      setSuccessMessage(`${data.message} or spam folder`);
+    }
+    if (error?.code === "VALIDATION_ERROR") {
+      setSuccessMessage("");
+      setError("email", { type: "manual", message: "Invalid email address" });
+    }
   };
 
   const onError: SubmitErrorHandler<{
     email: string;
   }> = async (errors) => {
+    setSuccessMessage("");
     setError("email", { type: "manual", message: errors.email?.message });
   };
 
@@ -73,6 +84,11 @@ function ForgotPassword() {
             {errors.email && (
               <p className="ml-[10px] text-xs text-red-600">
                 {errors.email?.message}
+              </p>
+            )}
+            {successMessage && (
+              <p className="ml-[10px] text-xs text-green-500">
+                {successMessage}
               </p>
             )}
           </div>
